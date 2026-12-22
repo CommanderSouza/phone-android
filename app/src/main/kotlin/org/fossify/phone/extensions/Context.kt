@@ -14,7 +14,6 @@ import org.fossify.commons.extensions.launchActivityIntent
 import org.fossify.commons.extensions.telecomManager
 import org.fossify.commons.helpers.KEY_PHONE
 import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.phone.R
 import org.fossify.phone.helpers.Config
 import org.fossify.phone.models.SIMAccount
 
@@ -56,15 +55,6 @@ fun Context.getAvailableSIMCardLabels(): List<SIMAccount> {
 
     return simAccounts
 }
-
-/** Tells the SIM cards apart in the palette's colours, not the ones their settings give. */
-fun Context.getSimColor(id: Int) = getColor(
-    when (id) {
-        1 -> R.color.escale_primary
-        2 -> R.color.escale_tertiary
-        else -> R.color.escale_secondary
-    }
-)
 
 @SuppressLint("MissingPermission")
 fun Context.areMultipleSIMsAvailable(): Boolean {
