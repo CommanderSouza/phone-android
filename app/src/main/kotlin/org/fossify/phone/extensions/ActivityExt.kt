@@ -32,21 +32,21 @@ fun SimpleActivity.launchCreateNewContactIntent() {
     }
 }
 
-// handle private contacts differently, only Simple Contacts Pro can open them
+// Contacts alone can open the ones it keeps to itself
 fun Activity.startContactDetailsIntent(contact: Contact) {
-    val simpleContacts = "org.fossify.contacts"
-    val simpleContactsDebug = "org.fossify.contacts.debug"
+    val contacts = "local.contacts.android"
+    val contactsDebug = "local.contacts.android.debug"
     val isPrivateContact = contact.rawId > FIRST_CONTACT_ID
             && contact.contactId > FIRST_CONTACT_ID
             && contact.rawId == contact.contactId
-            && (isPackageInstalled(simpleContacts) || isPackageInstalled(simpleContactsDebug))
+            && (isPackageInstalled(contacts) || isPackageInstalled(contactsDebug))
     if (isPrivateContact) {
         Intent().apply {
             action = Intent.ACTION_VIEW
             putExtra(CONTACT_ID, contact.rawId)
             putExtra(IS_PRIVATE, true)
             `package` =
-                if (isPackageInstalled(simpleContacts)) simpleContacts else simpleContactsDebug
+                if (isPackageInstalled(contacts)) contacts else contactsDebug
             setDataAndType(
                 ContactsContract.Contacts.CONTENT_LOOKUP_URI,
                 "vnd.android.cursor.dir/person"

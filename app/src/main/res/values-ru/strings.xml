@@ -8,7 +8,6 @@
     <string name="request_access">Запрос доступа</string>
     <string name="remove_confirmation">Удалить выбранные записи из истории вызовов\?</string>
     <string name="clear_history_confirmation">Удалить всю историю вызовов\?</string>
-    <string name="show_grouped_calls">Сгруппировать вызовы</string>
     <string name="clear_call_history">Очистить историю вызовов</string>
     <string name="show_call_details">Показать сведения о вызове</string>
     <string name="dialpad">Номеронабиратель</string>
@@ -73,7 +72,7 @@
     <string name="faq_2_title">Почему вызовы экстренных служб не работают должным образом?</string>
     <string name="faq_2_text">Из-за системных ограничений экстренные вызовы можно совершать только через стандартное приложение \"Телефон\". Чтобы обеспечить правильную работу экстренных вызовов, необходимо установить и включить системное приложение.</string>
     <string name="faq_3_title">Почему некоторые мои контакты отсутствуют в приложении?</string>
-    <string name="faq_3_text">Fossify Phone показывает только контакты, к которым привязан номер телефона. Контакты без телефонного номера не отображаются в приложении.</string>
+    <string name="faq_3_text">Phone показывает только контакты, к которым привязан номер телефона. Контакты без телефонного номера не отображаются в приложении.</string>
     <string name="call_notification_channel">Статус вызова</string>
     <string name="call_notification_channel_high_priority">Статус вызова (приоритетный)</string>
     <string name="calling_accounts">Аккаунты вызовов</string>

@@ -2,6 +2,24 @@
 
     <style name="AppTheme" parent="AppTheme.Base" />
 
+    <!-- Only dialogs are seen: to confirm a call, or choose the SIM card for it -->
+    <style name="Theme.Transparent" parent="AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <style name="OverflowMenuIconStyle">
+        <item name="srcCompat">@drawable/ic_three_dots_vector</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:paddingStart">@dimen/activity_margin</item>
+        <item name="android:paddingTop">@dimen/normal_margin</item>
+        <item name="android:paddingEnd">@dimen/activity_margin</item>
+        <item name="android:paddingBottom">@dimen/normal_margin</item>
+    </style>
+
     <style name="DialpadButtonStyle">
         <item name="android:background">@drawable/pill_background</item>
         <item name="android:layout_marginStart">@dimen/small_margin</item>

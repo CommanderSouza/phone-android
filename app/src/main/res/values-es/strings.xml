@@ -8,7 +8,6 @@
     <string name="request_access">Solicitar acceso</string>
     <string name="remove_confirmation">¿Estás seguro que quieres eliminar los elementos seleccionados del historial de llamadas\?</string>
     <string name="clear_history_confirmation">¿Está seguro de que desea eliminar todo del historial de llamadas\?</string>
-    <string name="show_grouped_calls">Mostrar llamadas agrupadas</string>
     <string name="clear_call_history">Borrar historial de llamadas</string>
     <string name="show_call_details">Mostrar los detalles de la llamada</string>
     <string name="dialpad">Teclado de marcación</string>
@@ -73,7 +72,7 @@
     <string name="faq_2_title">¿Por qué las llamadas de emergencia no funcionan correctamente?</string>
     <string name="faq_2_text">Debido a las restricciones del sistema, las llamadas de emergencia sólo se pueden realizar a través del marcador predeterminado del sistema o de la aplicación de teléfono. Para que las llamadas de emergencia funcionen correctamente, debes mantener la aplicación del sistema instalada y activada.</string>
     <string name="faq_3_title">¿Por qué faltan algunos de mis contactos en la aplicación?</string>
-    <string name="faq_3_text">El teléfono Fossify sólo muestra los contactos que tienen un número de teléfono asociado. Los contactos sin número de teléfono no se muestran en la aplicación.</string>
+    <string name="faq_3_text">El teléfono sólo muestra los contactos que tienen un número de teléfono asociado. Los contactos sin número de teléfono no se muestran en la aplicación.</string>
     <string name="call_notification_channel">Estado de llamada</string>
     <string name="call_notification_channel_high_priority">Estado de llamada (alta prioridad)</string>
     <string name="calling_accounts">Cuentas telefónicas</string>

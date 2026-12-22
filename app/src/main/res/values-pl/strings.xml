@@ -8,7 +8,6 @@
     <string name="request_access">Poproś o dostęp</string>
     <string name="remove_confirmation">Czy usunąć wybrane elementy z historii połączeń\?</string>
     <string name="clear_history_confirmation">Czy usunąć całą historię połączeń\?</string>
-    <string name="show_grouped_calls">Pokaż zgrupowane połączenia</string>
     <string name="clear_call_history">Wyczyść historię połączeń</string>
     <string name="show_call_details">Pokaż szczegóły połączenia</string>
     <string name="dialpad">Panel wybierania</string>
@@ -72,7 +71,7 @@
     <string name="faq_2_text">Ze względu na ograniczenia systemowe połączenia alarmowe mogą być wykonywane tylko przez domyślną systemową aplikację do dzwonienia. Aby mieć pewność, że połączenia alarmowe działają prawidłowo, musisz mieć zainstalowaną i włączoną aplikację systemową.</string>
     <string name="faq_2_title">Dlaczego połączenia alarmowe nie działają prawidłowo?</string>
     <string name="call_is_being_connected">Trwa nawiązywanie połączenia…</string>
-    <string name="faq_3_text">Fossify Phone wyświetla tylko te kontakty, które mają przypisany numer telefonu. Kontakty bez numeru telefonu nie są wyświetlane w aplikacji.</string>
+    <string name="faq_3_text">Phone wyświetla tylko te kontakty, które mają przypisany numer telefonu. Kontakty bez numeru telefonu nie są wyświetlane w aplikacji.</string>
     <string name="faq_3_title">Dlaczego niektórych moich kontaktów brakuje w aplikacji?</string>
     <string name="call_notification_channel">Status połączenia</string>
     <string name="call_notification_channel_high_priority">Status połączenia (wysoki priorytet)</string>

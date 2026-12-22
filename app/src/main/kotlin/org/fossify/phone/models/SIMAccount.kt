@@ -7,5 +7,4 @@ data class SIMAccount(
     val handle: PhoneAccountHandle,
     val label: String,
     val phoneNumber: String,
-    val color: Int,
 )

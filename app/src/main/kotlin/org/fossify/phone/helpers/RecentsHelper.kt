@@ -269,7 +269,6 @@ class RecentsHelper(private val context: Context) {
                         duration = duration,
                         type = type,
                         simID = simAccount?.id ?: -1,
-                        simColor = simAccount?.color ?: -1,
                         specificNumber = specificNumber,
                         specificType = specificType,
                         isUnknownNumber = isUnknownNumber

@@ -8,7 +8,6 @@
     <string name="request_access">לבקש גישה</string>
     <string name="remove_confirmation">האם אתה בטוח שברצונך להסיר את הפריטים שנבחרו מהיסטוריית השיחות\?</string>
     <string name="clear_history_confirmation">האם אתה בטוח שברצונך לאפס את כל היסטוריית השיחות\?</string>
-    <string name="show_grouped_calls">הצג שיחות מקובצות</string>
     <string name="clear_call_history">נקה היסטוריית שיחות</string>
     <string name="show_call_details">הצג פרטי שיחה</string>
     <string name="dialpad">לוח חיוג</string>
@@ -61,7 +60,7 @@
     <string name="faq_1_text">לבעיות כאלה יכולות להיות סיבות רבות למכשיר ולמערכת, שקשה לומר באופן כללי. כדאי להסתכל בהגדרות המכשיר ולוודא בהגדרות סוללה שהאפליקציה מורשית ברקע ולאפשר הצגה מעל אפליקציות אחרות.</string>
     <string name="faq_2_text">בשל הגבלות המערכת, ניתן לבצע שיחות חירום רק דרך חייגן ברירת המחדל של המערכת או אפליקציית הטלפון. כדי להבטיח ששיחות חירום פועלות כראוי, עליך להשאיר את אפליקציית המערכת מותקנת ומופעלת.</string>
     <string name="faq_3_title">מדוע חלק מאנשי הקשר שלי חסרים באפליקציה?</string>
-    <string name="faq_3_text">Fossify טלפון מציג רק אנשי קשר שיש להם מספר טלפון המשויך אליהם. אנשי קשר ללא מספר טלפון אינם מוצגים באפליקציה.</string>
+    <string name="faq_3_text">טלפון מציג רק אנשי קשר שיש להם מספר טלפון המשויך אליהם. אנשי קשר ללא מספר טלפון אינם מוצגים באפליקציה.</string>
     <string name="dialpad_beeps">אפשר צפצופים בלחיצות על לחצני לוח החיוג</string>
     <string name="audio_route_bluetooth">בלוטות\'</string>
     <string name="audio_route_wired_headset">אוזניות חוט</string>

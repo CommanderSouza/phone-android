@@ -8,7 +8,6 @@
     <string name="request_access">Yêu cầu quyền truy cập</string>
     <string name="remove_confirmation">Bạn có chắc muốn xóa các mục đã chọn khỏi Lịch sử cuộc gọi?</string>
     <string name="clear_history_confirmation">Bạn có chắc muốn xóa mọi thứ khỏi Lịch sử cuộc gọi?</string>
-    <string name="show_grouped_calls">Hiện các cuộc gọi đã được gộp</string>
     <string name="clear_call_history">Xóa lịch sử cuộc gọi</string>
     <string name="show_call_details">Hiện chi tiết cuộc gọi</string>
     <string name="dialpad">Gọi điện thoại</string>
@@ -75,6 +74,6 @@
     <string name="faq_2_title">Tại sao không thể sử dụng cuộc gọi khẩn cấp?</string>
     <string name="faq_2_text">Do hạn chế của hệ thống, chỉ có thể thực hiện các cuộc gọi khẩn cấp thông qua trình quay số mặc định hoặc ứng dụng điện thoại của hệ thống. Để đảm bảo các cuộc gọi khẩn cấp hoạt động bình thường, bạn cần giữ ứng dụng hệ thống cài đặt và được bật.</string>
     <string name="faq_3_title">Tại sao một số liên hệ của tôi không thấy trên ứng dụng?</string>
-    <string name="faq_3_text">Fossify Phone chỉ hiển thị các liên hệ đã liên kết số điện thoại. Các liên hệ không có số điện thoại sẽ không được hiển thị trong ứng dụng.</string>
+    <string name="faq_3_text">Phone chỉ hiển thị các liên hệ đã liên kết số điện thoại. Các liên hệ không có số điện thoại sẽ không được hiển thị trong ứng dụng.</string>
     <string name="calling_accounts">Tài khoản cuộc gọi</string>
 </resources>

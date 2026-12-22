@@ -91,7 +91,6 @@ class SettingsActivity : SimpleActivity() {
         super.onResume()
         setupTopAppBar(binding.settingsAppbar, NavigationIcon.Arrow)
 
-        setupCustomizeColors()
         setupUseEnglish()
         setupLanguage()
         setupManageBlockedNumbers()
@@ -118,7 +117,6 @@ class SettingsActivity : SimpleActivity() {
 
         binding.apply {
             arrayOf(
-                settingsColorCustomizationSectionLabel,
                 settingsGeneralSettingsLabel,
                 settingsStartupLabel,
                 settingsCallsLabel,
@@ -148,12 +146,6 @@ class SettingsActivity : SimpleActivity() {
     private fun refreshMenuItems() {
         binding.settingsToolbar.menu.apply {
             findItem(R.id.calling_accounts).isVisible = canLaunchAccountsConfiguration()
-        }
-    }
-
-    private fun setupCustomizeColors() {
-        binding.settingsColorCustomizationHolder.setOnClickListener {
-            startCustomizationActivity()
         }
     }
 
@@ -404,7 +396,8 @@ class SettingsActivity : SimpleActivity() {
                 inputStream.bufferedReader().readText()
             }
 
-            val objects = Json.decodeFromString<List<RecentCall>>(jsonString)
+            // Fossify Phone also writes the colour of the SIM card
+            val objects = Json { ignoreUnknownKeys = true }.decodeFromString<List<RecentCall>>(jsonString)
 
             if (objects.isEmpty()) {
                 toast(R.string.no_entries_for_importing)

@@ -1,34 +1,52 @@
-# Fossify Phone
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+# Phone
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.phone'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.phone/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.phone"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+Phone makes and takes the calls of an Android phone. It is a fork of
+[Fossify Phone](https://github.com/FossifyOrg/Phone), made to look and work as one with
+[Escale](https://git.disroot.org/souzaricardo/escale), a launcher, and
+[Contacts](https://git.disroot.org/souzaricardo/contacts-android). It does not use the network.
 
-Empower your calls, and safeguard your data. Fossify Phone redefines the mobile app experience with unmatched privacy and efficiency. Free from ads and intrusive permissions, it's designed for seamless and secure everyday communication.
+<img src="docs/screenshot.png" alt="Phone: the call history, a call and the dialpad" width="620">
 
-📱 **YOUR PRIVACY, OUR PRIORITY:**  
-Welcome to the Fossify Phone App, where your digital privacy is paramount. Switch to a mobile experience that respects your data, ensuring your personal information remains secure and private.
+## Features
 
-🚀 **SEAMLESS PERFORMANCE:**  
-The Fossify Phone App offers a fluid and responsive mobile interface, enhancing your phone's performance while safeguarding your privacy. Experience a lag-free, smooth user experience, optimized for efficiency and speed.
+- **Calls**: answer with a slide or a tap, mute, speaker, hold, a second call, conferences and two SIM cards.
+- **Call history**, contacts and favorites, a dialpad that finds people by letters, and speed dial.
+- **Missed calls** in a notification of its own, with "Call back" and "Message".
+- **Blocked numbers**, by number or pattern, unknown and hidden callers too.
+- **Private contacts** from Contacts, by name, if you allow it there.
+- **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours. The call
+  notification has them too.
+- **In Escale**: a widget with your favorites and the latest calls.
 
-🌐 **OPEN-SOURCE ASSURANCE:**  
-With the Fossify Phone App, transparency is at your fingertips. Built on an open-source foundation, our app allows you to review our code on GitHub, fostering trust and a community committed to privacy.
+What differs from Fossify Phone: the look above, the missed-call notification, Material Symbols icons, a new icon and
+name, and no colour settings, donation pages or rating prompts. Another app can only start a call here if it has
+Android's permission to call. The rest follows its releases.
 
-🖼️ **TAILOR-MADE CUSTOMIZATION:**  
-Customize your mobile experience with the Fossify Phone App. Adjust your app settings for a personalized interface, from thematic designs to functional preferences. Enjoy a user interface that's intuitive and uniquely yours.
+## Set up
 
-🔋 **EFFICIENT RESOURCE MANAGEMENT:**  
-The Fossify Phone App is designed for optimal resource usage, contributing to extended battery life. It's light on your phone's resources, ensuring your device runs efficiently with minimized battery drain.
+Open it once and make it the default phone app when it asks. Install Contacts too for private contacts.
 
-Download the Fossify Phone App now and step into a mobile world where privacy seamlessly blends with functionality. Your journey towards a safer, personalized mobile experience starts here.
+## Build
 
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+```sh
+git clone --recurse-submodules https://git.disroot.org/souzaricardo/phone-android.git
+cd phone-android
+mise exec -- gradle assembleDebug
+```
 
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
-</div>
+`commons/` is [escale-commons](https://git.disroot.org/souzaricardo/escale-commons), a fork of Fossify's shared
+library, built together with the app. `fish tools/release.fish` publishes the version in `gradle.properties`,
+signed with the key in `~/.secrets/`.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+## Credits
+
+- [Fossify Phone and Commons](https://github.com/FossifyOrg) (GPL-3.0) by Naveen Singh and everyone who
+  helps: nearly all of this app.
+- [Simple Dialer](https://github.com/SimpleMobileTools/Simple-Dialer) (GPL-3.0) by Tibor Kaputa: where
+  Fossify's began.
+- [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0): the icons.
+- The libraries both use are listed in the app, under About, Third-party licences.

@@ -1,7 +1,7 @@
 [versions]
 #jetbrains
 geocoderVersion = "3.40"
-kotlin = "2.4.20"
+kotlin = "2.3.10"
 kotlinxSerializationJson = "1.11.0"
 #Detekt
 detekt = "1.23.8"
@@ -19,7 +19,7 @@ libphonenumberVersion = "9.0.40"
 #build
 app-build-compileSDKVersion = "36"
 app-build-targetSDK = "36"
-app-build-minimumSDK = "26"
+app-build-minimumSDK = "31"
 app-build-javaVersion = "VERSION_17"
 app-build-kotlinJVMTarget = "17"
 [libraries]

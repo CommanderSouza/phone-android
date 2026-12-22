@@ -80,7 +80,7 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
             letterFastscroller.textColor = textColor.getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
-            letterFastscrollerThumb.textColor = properPrimaryColor.getContrastColor()
+            letterFastscrollerThumb.textColor = context.getColor(R.color.escale_on_primary)
             letterFastscrollerThumb.thumbColor = properPrimaryColor.getColorStateList()
         }
     }

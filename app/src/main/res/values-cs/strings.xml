@@ -8,7 +8,6 @@
     <string name="request_access">Požádat o přístup</string>
     <string name="remove_confirmation">Opravdu chcete odstranit vybrané položky z historie hovorů\?</string>
     <string name="clear_history_confirmation">Opravdu chcete z historie hovorů odstranit vše\?</string>
-    <string name="show_grouped_calls">Zobrazit hovory seskupené</string>
     <string name="clear_call_history">Vymazat historii hovorů</string>
     <string name="show_call_details">Ukázat detaily hovoru</string>
     <string name="dialpad">Číselník</string>
@@ -73,7 +72,7 @@
     <string name="faq_2_title">Proč nefungují správně nouzové hovory?</string>
     <string name="faq_2_text">Kvůli systémovým omezením lze nouzové hovory provádět pouze prostřednictvím vaší systémové aplikace k telefonování. Aby nouzové hovory fungovaly správně, ponechte systémovou aplikaci nainstalovanou a aktivovanou.</string>
     <string name="faq_3_title">Proč v aplikaci nevidím některé své kontakty?</string>
-    <string name="faq_3_text">Telefon Fossify zobrazuje pouze kontakty, které mají telefonní číslo. Kontakty bez telefonního čísla nejsou v aplikaci zobrazeny.</string>
+    <string name="faq_3_text">Telefon zobrazuje pouze kontakty, které mají telefonní číslo. Kontakty bez telefonního čísla nejsou v aplikaci zobrazeny.</string>
     <string name="call_notification_channel">Stav hovoru</string>
     <string name="call_notification_channel_high_priority">Stav hovoru (vysoká priorita)</string>
     <string name="calling_accounts">Účty volání</string>

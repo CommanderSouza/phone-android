@@ -8,7 +8,6 @@
     <string name="request_access">Hozzáférés kérése</string>
     <string name="remove_confirmation">Biztosan el kívánja távolítani a kiválasztott elemeket a híváselőzményekből?</string>
     <string name="clear_history_confirmation">Biztosan üríti a híváselőzményeket?</string>
-    <string name="show_grouped_calls">Csoportos hívások megjelenítése</string>
     <string name="clear_call_history">Híváselőzmények törlése</string>
     <string name="show_call_details">Hívás részleteinek megjelenítése</string>
     <string name="dialpad">Tárcsázó</string>
@@ -73,7 +72,7 @@
     <string name="faq_2_text">A rendszer korlátozása miatt segélyhívásokat csak a rendszer alapértelmezett tárcsázóján vagy telefonalkalmazásán keresztül lehet kezdeményezni. A segélyhívások megfelelő működésének biztosítása érdekében, a rendszeralkalmazást telepítve és engedélyezve kell tartania.</string>
     <string name="call_is_being_connected">Híváskapcsolás folyamatban…</string>
     <string name="faq_3_title">Miért hiányzik néhány névjegyem az alkalmazásból?</string>
-    <string name="faq_3_text">A Fossify Telefon csak azokat a névjegyeket jeleníti meg, amelyekhez telefonszám is tartozik. A telefonszám nélküli névjegyek nem jelennek meg az alkalmazásban.</string>
+    <string name="faq_3_text">A Telefon csak azokat a névjegyeket jeleníti meg, amelyekhez telefonszám is tartozik. A telefonszám nélküli névjegyek nem jelennek meg az alkalmazásban.</string>
     <string name="call_notification_channel">Hívásállapot</string>
     <string name="call_notification_channel_high_priority">Hívásállapot (magas prioritás)</string>
     <string name="calling_accounts">Hívási fiókok</string>

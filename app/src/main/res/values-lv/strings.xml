@@ -11,7 +11,6 @@
     <string name="request_access">Pieprasīt piekļuvi</string>
     <string name="remove_confirmation">Vai tiešām izņemt no zvanu vēstures atlasītos vienumus?</string>
     <string name="clear_history_confirmation">Vai tiešām izņemt visu no zvanu vēstures?</string>
-    <string name="show_grouped_calls">Rādīt apkopotus zvanus</string>
     <string name="clear_call_history">Notīrīt zvanu vēsturi</string>
     <string name="show_call_details">Rādīt informāciju par zvanu</string>
     <string name="dialpad">Ciparnīca</string>

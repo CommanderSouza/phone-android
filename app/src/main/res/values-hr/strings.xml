@@ -8,7 +8,6 @@
     <string name="request_access">Zatraži pristup</string>
     <string name="remove_confirmation">Stvarno želiš ukloniti odabrane stavke iz povijesti poziva\?</string>
     <string name="clear_history_confirmation">Stvarno želiš ukloniti sve iz povijesti poziva\?</string>
-    <string name="show_grouped_calls">Prikaži grupirane pozive</string>
     <string name="clear_call_history">Izbriši povijest poziva</string>
     <string name="show_call_details">Prikaži detalje poziva</string>
     <string name="dialpad">Brojčanik</string>
@@ -72,7 +71,7 @@
     <string name="call_is_being_connected">Tvoj se poziv povezuje …</string>
     <string name="faq_2_title">Zašto pozivi za hitne slučajeve ne rade ispravno?</string>
     <string name="faq_3_title">Zašto neki moji kontakti nedostaju u aplikaciji?</string>
-    <string name="faq_3_text">Fossify Telefon prikazuje samo kontakte koji sadrže telefonski broj. Kontakti bez telefonskog broja ne prikazuju se u aplikaciji.</string>
+    <string name="faq_3_text">Telefon prikazuje samo kontakte koji sadrže telefonski broj. Kontakti bez telefonskog broja ne prikazuju se u aplikaciji.</string>
     <string name="faq_2_text">Zbog ograničenja sustava, pozivi za hitne slučajeve se mogu uputiti samo putem zadanog brojčanika ili telefonske aplikacije tvog sustava. Za pravilan rad poziva za hitne slučajeve, aplikacija sustava mora biti instalirana i aktivirana.</string>
     <string name="call_notification_channel">Status poziva</string>
     <string name="call_notification_channel_high_priority">Status poziva (visoki prioritet)</string>

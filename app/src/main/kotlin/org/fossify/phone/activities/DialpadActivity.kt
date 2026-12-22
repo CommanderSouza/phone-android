@@ -22,10 +22,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.checkAppSideloading
 import org.fossify.commons.extensions.getColorStateList
 import org.fossify.commons.extensions.getColoredDrawableWithColor
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -100,10 +98,6 @@ class DialpadActivity : SimpleActivity() {
                 padBottomImeAndSystem = listOf(dialpadList, dialpadHolder)
             )
             setupMaterialScrollListener(binding.dialpadList, binding.dialpadAppbar)
-        }
-
-        if (checkAppSideloading()) {
-            return
         }
 
         binding.dialpadWrapper.apply {
@@ -207,7 +201,7 @@ class DialpadActivity : SimpleActivity() {
         binding.apply {
             val callIcon = resources.getColoredDrawableWithColor(
                 drawableId = R.drawable.ic_phone_vector,
-                color = properPrimaryColor.getContrastColor()
+                color = getColor(R.color.escale_on_primary)
             )
             dialpadCallButton.setImageDrawable(callIcon)
             dialpadCallButton.background.applyColorFilter(properPrimaryColor)
@@ -215,7 +209,7 @@ class DialpadActivity : SimpleActivity() {
             letterFastscroller.textColor = getProperTextColor().getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
-            letterFastscrollerThumb.textColor = properPrimaryColor.getContrastColor()
+            letterFastscrollerThumb.textColor = getColor(R.color.escale_on_primary)
             letterFastscrollerThumb.thumbColor = properPrimaryColor.getColorStateList()
         }
     }

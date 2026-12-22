@@ -8,7 +8,6 @@
     <string name="request_access">Begär åtkomst</string>
     <string name="remove_confirmation">Är du säker på att du vill ta bort de markerade objekten från samtalshistoriken\?</string>
     <string name="clear_history_confirmation">Är du säker på att du vill ta bort allt från samtalshistoriken\?</string>
-    <string name="show_grouped_calls">Visa grupperade samtal</string>
     <string name="clear_call_history">Rensa samtalshistorik</string>
     <string name="show_call_details">Visa samtalsinformation</string>
     <string name="dialpad">Knappsats</string>
@@ -72,7 +71,7 @@
     <string name="call_is_being_connected">Samtalet kopplas…</string>
     <string name="faq_2_title">Varför fungerar inte nödsamtal korrekt?</string>
     <string name="faq_3_title">Varför saknas vissa av mina kontakter i appen?</string>
-    <string name="faq_3_text">Fossify Phone visar bara kontakter som har ett telefonummer. Kontakter utan ett telefonnummer visas inte i appen.</string>
+    <string name="faq_3_text">Phone visar bara kontakter som har ett telefonummer. Kontakter utan ett telefonnummer visas inte i appen.</string>
     <string name="call_notification_channel">Samtalsstatus</string>
     <string name="call_notification_channel_high_priority">Samtalsstatus (hög prioritet)</string>
     <string name="calling_accounts">Konton för samtal</string>

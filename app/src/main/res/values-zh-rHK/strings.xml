@@ -9,7 +9,6 @@
     <string name="request_access">要求存取權限</string>
     <string name="remove_confirmation">您確定要從通話記錄中移除所選項目嗎？</string>
     <string name="clear_history_confirmation">您確定要清除所有通話記錄嗎？</string>
-    <string name="show_grouped_calls">顯示合併的通話記錄</string>
     <string name="clear_call_history">清除通話記錄</string>
     <string name="show_call_details">顯示通話詳細資料</string>
     <string name="dialpad">撥號鍵盤</string>
@@ -76,5 +75,5 @@
     <string name="faq_2_title">為甚麼緊急電話無法正常撥打？</string>
     <string name="faq_2_text">受系統限制所限，緊急電話只能透過系統內建的預設電話應用程式撥打。為確保緊急通話正常運作，請保持系統內建的電話應用程式處於已安裝及啟用狀態。</string>
     <string name="faq_3_title">為甚麼有部分聯絡人沒有顯示在應用程式中？</string>
-    <string name="faq_3_text">Fossify 電話只會顯示設有電話號碼的聯絡人；未儲存電話號碼的聯絡人不會顯示在應用程式中。</string>
+    <string name="faq_3_text">電話只會顯示設有電話號碼的聯絡人；未儲存電話號碼的聯絡人不會顯示在應用程式中。</string>
 </resources>

@@ -16,3 +16,10 @@ dependencyResolutionManagement {
     }
 }
 include(":app")
+
+// Escale's fork of Fossify Commons, built from the submodule.
+includeBuild("commons") {
+    dependencySubstitution {
+        substitute(module("org.fossify:commons")).using(project(":commons"))
+    }
+}

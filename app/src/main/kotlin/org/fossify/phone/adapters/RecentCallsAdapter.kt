@@ -55,6 +55,7 @@ import org.fossify.phone.extensions.areMultipleSIMsAvailable
 import org.fossify.phone.extensions.callContactWithSimWithConfirmationCheck
 import org.fossify.phone.extensions.config
 import org.fossify.phone.extensions.getDayCode
+import org.fossify.phone.extensions.getSimColor
 import org.fossify.phone.extensions.startAddContactIntent
 import org.fossify.phone.extensions.startCallWithConfirmationCheck
 import org.fossify.phone.extensions.startContactDetailsIntent
@@ -86,7 +87,6 @@ class RecentCallsAdapter(
     private var durationPadding = resources.getDimension(R.dimen.normal_margin).toInt()
     private var phoneNumberUtilInstance: PhoneNumberUtil = PhoneNumberUtil.getInstance()
     private var phoneNumberOfflineGeocoderInstance: PhoneNumberOfflineGeocoder = PhoneNumberOfflineGeocoder.getInstance()
-    private val cachedSimColors = HashMap<Pair<Int,Int>, Int>()
 
     init {
         initDrawables()
@@ -561,9 +561,8 @@ class RecentCallsAdapter(
                 itemRecentsSimImage.beVisibleIf(areMultipleSIMsAvailable && call.simID != -1)
                 itemRecentsSimId.beVisibleIf(areMultipleSIMsAvailable && call.simID != -1)
                 if (areMultipleSIMsAvailable && call.simID != -1) {
-                    val simColor = getAdjustedSimColor(call.simColor)
-                    itemRecentsSimImage.applyColorFilter(simColor)
-                    itemRecentsSimId.setTextColor(simColor.getContrastColor())
+                    itemRecentsSimImage.applyColorFilter(activity.getSimColor(call.simID))
+                    itemRecentsSimId.setTextColor(resources.getColor(R.color.escale_surface, activity.theme))
                     itemRecentsSimId.text = call.simID.toString()
                 }
 
@@ -605,12 +604,6 @@ class RecentCallsAdapter(
                     showPopupMenu(overflowMenuAnchor, call)
                 }
             }
-        }
-    }
-
-    private fun getAdjustedSimColor(simColor: Int): Int {
-        return cachedSimColors.getOrPut(simColor to backgroundColor) {
-            simColor.adjustForContrast(backgroundColor)
         }
     }
 

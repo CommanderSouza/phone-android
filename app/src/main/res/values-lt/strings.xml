@@ -8,7 +8,6 @@
     <string name="request_access">Prašyti prieigos</string>
     <string name="remove_confirmation">Ar tikrai norite pašalinti pasirinktus elementus iš skambučių istorijos\?</string>
     <string name="clear_history_confirmation">Ar tikrai norite viską ištrinti iš skambučių istorijos\?</string>
-    <string name="show_grouped_calls">Rodyti sugrupuotus skambučius</string>
     <string name="clear_call_history">Išvalyti skambučių istoriją</string>
     <string name="show_call_details">Rodyti skambučio informaciją</string>
     <string name="dialpad">Numerio rinkiklis</string>

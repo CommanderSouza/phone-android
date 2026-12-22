@@ -8,7 +8,6 @@
     <string name="request_access">Richiedo accesso</string>
     <string name="remove_confirmation">Rimuovere davvero l\'elemento selezionato dalla cronologia delle chiamate\?</string>
     <string name="clear_history_confirmation">Sicuro/a di voler svuotare la cronologia delle chiamate\?</string>
-    <string name="show_grouped_calls">Mostra chiamate raggruppate</string>
     <string name="clear_call_history">Svuota la cronologia delle chiamate</string>
     <string name="show_call_details">Mostra i dettagli della chiamata</string>
     <string name="dialpad">Tastierino numerico</string>
@@ -71,7 +70,7 @@
     <string name="audio_route_bluetooth">Bluetooth</string>
     <string name="faq_2_title">Perché le chiamate di emergenza non funzionano correttamente?</string>
     <string name="faq_3_title">Perché non sono presenti alcuni dei miei contatti nell\'app?</string>
-    <string name="faq_3_text">Fossify Phone mostra solo i contatti che hanno un numero di telefono associato. I contatti senza un numero di telefono non vengono mostrati nell\'app.</string>
+    <string name="faq_3_text">Phone mostra solo i contatti che hanno un numero di telefono associato. I contatti senza un numero di telefono non vengono mostrati nell\'app.</string>
     <string name="faq_2_text">A causa delle restrizioni del sistema, le chiamate di emergenza possono essere effettuate solo attraverso il dialer o l\'app telefonica predefinita del sistema. Per garantire il corretto funzionamento delle chiamate di emergenza, è necessario mantenere l\'app di sistema installata e abilitata.</string>
     <string name="call_is_being_connected">La tua chiamata si sta connettendo…</string>
     <string name="call_notification_channel">Stato della chiamata</string>

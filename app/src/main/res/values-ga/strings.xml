@@ -38,7 +38,6 @@
     <string name="default_phone_app_prompt">Déan an aip seo mar an aip réamhshocraithe Fón</string>
     <string name="remove_confirmation">An bhfuil tú cinnte gur mhaith leat na míreanna roghnaithe a bhaint de Stair na nGlaonna?</string>
     <string name="request_access">Iarr rochtain</string>
-    <string name="show_grouped_calls">Taispeáin glaonna grúpáilte</string>
     <string name="dialpad_vibrations">Cumasaigh creathadh ar chliceanna cnaipe pad diailithe</string>
     <string name="accept">Glac</string>
     <string name="accept_call">Glac leis an nglao</string>
@@ -72,7 +71,7 @@
     <string name="call_is_being_connected">Tá do ghlao á nascadh…</string>
     <string name="faq_2_title">Cén fáth nach n-oibríonn glaonna éigeandála i gceart?</string>
     <string name="faq_3_title">Cén fáth a bhfuil cuid de mo theagmhálaithe in easnamh ón aip?</string>
-    <string name="faq_3_text">Ní thaispeánann Fossify Phone ach teagmhálaithe a bhfuil uimhir theileafóin bainteach leo. Ní thaispeántar teagmhálacha gan uimhir theileafóin san aip.</string>
+    <string name="faq_3_text">Ní thaispeánann Phone ach teagmhálaithe a bhfuil uimhir theileafóin bainteach leo. Ní thaispeántar teagmhálacha gan uimhir theileafóin san aip.</string>
     <string name="faq_2_text">Mar gheall ar shrianta córais, ní féidir glaonna éigeandála a dhéanamh ach trí dhiailer réamhshocraithe nó aip ghutháin do chórais. Chun a chinntiú go n-oibríonn glaonna éigeandála i gceart, ní mór duit aip an chórais a choinneáil suiteáilte agus cumasaithe.</string>
     <string name="call_notification_channel">Stádas glaonna</string>
     <string name="call_notification_channel_high_priority">Stádas glao (tosaíocht ard)</string>

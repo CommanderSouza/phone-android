@@ -4,8 +4,6 @@ import android.annotation.SuppressLint
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.LayerDrawable
-import android.graphics.drawable.RippleDrawable
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
@@ -27,6 +25,7 @@ import androidx.core.view.setPadding
 import androidx.core.view.updatePadding
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
+import org.fossify.commons.escale.avatarColors
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.SimpleListItem
@@ -224,27 +223,16 @@ class CallActivity : SimpleActivity() {
             dialpadClearChar.setOnLongClickListener { clearInput() }
         }
 
-        dialpadWrapper.setBackgroundColor(
-            if (isSystemInDarkMode()) {
-                getProperBackgroundColor().lightenColor(2)
-            } else {
-                getProperBackgroundColor()
-            }
-        )
+        dialpadWrapper.setBackgroundColor(getColor(R.color.escale_surface_container))
 
         arrayOf(dialpadClose, callSimImage, dialpadClearChar).forEach {
             it.applyColorFilter(getProperTextColor())
         }
 
-        val bgColor = getProperBackgroundColor()
-        val inactiveColor = getInactiveButtonColor()
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
             callToggleHold, callAdd, callSwap, callMerge, callManage
-        ).forEach {
-            it.applyColorFilter(bgColor.getContrastColor())
-            it.background.applyColorFilter(inactiveColor)
-        }
+        ).forEach { toggleButtonColor(it, enabled = false) }
 
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
@@ -258,7 +246,7 @@ class CallActivity : SimpleActivity() {
             }
         }
 
-        callSimId.setTextColor(getProperTextColor().getContrastColor())
+        callSimId.setTextColor(getColor(R.color.escale_surface))
         dialpadInput.disableKeyboard()
 
         dialpadWrapper.onGlobalLayout {
@@ -318,8 +306,8 @@ class CallActivity : SimpleActivity() {
                 callRightArrow.setImageResource(R.drawable.ic_chevron_left_vector)
             }
 
-            callLeftArrow.applyColorFilter(getColor(R.color.md_red_400))
-            callRightArrow.applyColorFilter(getColor(R.color.md_green_400))
+            callLeftArrow.applyColorFilter(getColor(R.color.escale_error))
+            callRightArrow.applyColorFilter(getColor(R.color.escale_primary))
 
             startArrowAnimation(callLeftArrow, initialLeftArrowX, initialLeftArrowScaleX, initialLeftArrowScaleY, leftArrowTranslation)
             startArrowAnimation(callRightArrow, initialRightArrowX, initialRightArrowScaleX, initialRightArrowScaleY, rightArrowTranslation)
@@ -384,9 +372,9 @@ class CallActivity : SimpleActivity() {
                         callDraggable.x > initialDraggableX -> {
                             lock = false
                             val drawableRes = if (isRtl) {
-                                R.drawable.ic_phone_down_red_vector
+                                R.drawable.ic_phone_down_error
                             } else {
-                                R.drawable.ic_phone_green_vector
+                                R.drawable.ic_phone_primary
                             }
                             callDraggable.setImageDrawable(getDrawable(drawableRes))
                         }
@@ -394,9 +382,9 @@ class CallActivity : SimpleActivity() {
                         callDraggable.x <= initialDraggableX -> {
                             lock = false
                             val drawableRes = if (isRtl) {
-                                R.drawable.ic_phone_green_vector
+                                R.drawable.ic_phone_primary
                             } else {
-                                R.drawable.ic_phone_down_red_vector
+                                R.drawable.ic_phone_down_error
                             }
                             callDraggable.setImageDrawable(getDrawable(drawableRes))
                         }
@@ -591,12 +579,12 @@ class CallActivity : SimpleActivity() {
 
             callerAvatar.apply {
                 if (avatarUri.isNullOrEmpty()) {
-                    val bgColor = getProperPrimaryColor()
+                    val colors = avatarColors(name.ifEmpty { number })
                     setBackgroundResource(R.drawable.circle_background)
                     setImageResource(R.drawable.ic_person_vector)
                     setPadding(resources.getDimensionPixelSize(R.dimen.activity_margin))
-                    applyColorFilter(bgColor.getContrastColor())
-                    background.applyColorFilter(bgColor)
+                    applyColorFilter(colors.content)
+                    background.applyColorFilter(colors.background)
                 } else {
                     if (!isFinishing && !isDestroyed) {
                         Glide.with(this)
@@ -628,9 +616,7 @@ class CallActivity : SimpleActivity() {
                             callSimId.text = sim.id.toString()
                             callSimId.beVisible()
                             callSimImage.beVisible()
-                            val simColor = sim.color.adjustForContrast(getProperBackgroundColor())
-                            callSimId.setTextColor(simColor.getContrastColor())
-                            callSimImage.applyColorFilter(simColor)
+                            callSimImage.applyColorFilter(getSimColor(sim.id))
                         }
 
                         val acceptDrawableId = when (index) {
@@ -639,10 +625,9 @@ class CallActivity : SimpleActivity() {
                             else -> R.drawable.ic_phone_vector
                         }
 
-                        val rippleBg = resources.getDrawable(R.drawable.ic_call_accept, theme) as RippleDrawable
-                        val layerDrawable = rippleBg.findDrawableByLayerId(R.id.accept_call_background_holder) as LayerDrawable
-                        layerDrawable.setDrawableByLayerId(R.id.accept_call_icon, getDrawable(acceptDrawableId))
-                        binding.callAccept.setImageDrawable(rippleBg)
+                        binding.callAccept.setImageDrawable(
+                            resources.getColoredDrawableWithColor(acceptDrawableId, getColor(R.color.escale_on_primary))
+                        )
                     }
                 }
             }
@@ -884,19 +869,9 @@ class CallActivity : SimpleActivity() {
         }
     }
 
-    private fun getActiveButtonColor() = getProperPrimaryColor()
-
-    private fun getInactiveButtonColor() = getProperTextColor().adjustAlpha(0.10f)
-
     private fun toggleButtonColor(view: ImageView, enabled: Boolean) {
-        if (enabled) {
-            val color = getActiveButtonColor()
-            view.background.applyColorFilter(color)
-            view.applyColorFilter(color.getContrastColor())
-        } else {
-            view.background.applyColorFilter(getInactiveButtonColor())
-            view.applyColorFilter(getProperBackgroundColor().getContrastColor())
-        }
+        view.background.mutate().applyColorFilter(getColor(if (enabled) R.color.escale_primary else R.color.escale_secondary_container))
+        view.applyColorFilter(getColor(if (enabled) R.color.escale_on_primary else R.color.escale_on_secondary_container))
     }
 
     private fun clearChar(view: View) {

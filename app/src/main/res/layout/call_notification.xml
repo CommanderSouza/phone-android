@@ -40,23 +40,43 @@
         android:layout_marginTop="@dimen/activity_margin"
         android:orientation="horizontal">
 
-        <ImageView
+        <FrameLayout
             android:id="@+id/notification_decline_call"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="@dimen/call_notification_button_size"
+            android:layout_marginEnd="@dimen/medium_margin"
             android:layout_weight="1"
-            android:background="@drawable/ripple_background"
-            android:padding="@dimen/small_margin"
-            android:src="@drawable/ic_phone_down_red_vector" />
+            android:background="@android:color/white"
+            android:clipToOutline="true"
+            android:contentDescription="@string/decline_call">
 
-        <ImageView
+            <ImageView
+                android:id="@+id/notification_decline_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_phone_down_vector" />
+
+        </FrameLayout>
+
+        <FrameLayout
             android:id="@+id/notification_accept_call"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="@dimen/call_notification_button_size"
+            android:layout_marginEnd="0dp"
             android:layout_weight="1"
-            android:background="@drawable/ripple_background"
-            android:padding="@dimen/small_margin"
-            android:src="@drawable/ic_phone_green_vector" />
+            android:background="@android:color/white"
+            android:clipToOutline="true"
+            android:contentDescription="@string/accept_call">
+
+            <ImageView
+                android:id="@+id/notification_accept_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_phone_vector" />
+
+        </FrameLayout>
 
     </LinearLayout>
 </RelativeLayout>

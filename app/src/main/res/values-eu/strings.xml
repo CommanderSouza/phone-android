@@ -7,7 +7,6 @@
     <string name="could_not_access_the_call_history">Ezin izan da deien historiara atzitu</string>
     <string name="request_access">Sarbidea eskatu</string>
     <string name="remove_confirmation">Ziur hautatutako elementuak deien historiatik kendu nahi dituzula?</string>
-    <string name="show_grouped_calls">Erakutsi taldekako deiak</string>
     <string name="clear_call_history">Garbitu deien historia</string>
     <string name="show_call_details">Erakutsi deiaren xehetasunak</string>
     <string name="dialpad">Markagailua</string>
@@ -73,7 +72,7 @@
     <string name="faq_2_title">Zergatik ez dute larrialde deiek ondo funtzionatzen?</string>
     <string name="faq_2_text">Sistemaren murriztapenak direla eta, larrialdi deiak zure gailuaren defektuzko telefono aplikazioak bakarrik egin ditzake. Larrialdi deiek ondo funtziontzen dutela ziurtatzeko, sistemako aplikazioa instalatuta eta aktibatuta mantentu behar duzu.</string>
     <string name="faq_3_title">Zergatik falta dira nire kontaktu batzuk?</string>
-    <string name="faq_3_text">Fossify Telefonoak telefono zenbakiren bat duten kontaktuak bakarrik erakusten ditu. Telefono zenbakirik ez duten kontaktuak ez dira aplikazioan erakusten.</string>
+    <string name="faq_3_text">Telefonoak telefono zenbakiren bat duten kontaktuak bakarrik erakusten ditu. Telefono zenbakirik ez duten kontaktuak ez dira aplikazioan erakusten.</string>
     <string name="call_notification_channel">Deiaren egoera</string>
     <string name="call_notification_channel_high_priority">Deiaren egoera (lehentasun handia)</string>
     <string name="calling_accounts">Deien kontuak</string>

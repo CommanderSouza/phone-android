@@ -2,7 +2,6 @@
 <resources>
     <string name="default_phone_app_prompt">Facer que iste application sia le application predefinite de telephono</string>
     <string name="clear_history_confirmation">Es tu secur que tu vole deler toto del chronologia de appellos?</string>
-    <string name="show_grouped_calls">Monstrar le appellos gruppate</string>
     <string name="call_number">Numero de appello</string>
     <string name="ongoing_call">Appello in curso</string>
     <string name="resume_call">Resumer le appello</string>

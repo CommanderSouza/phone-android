@@ -23,7 +23,7 @@ class SelectContactDialog(val activity: SimpleActivity, val contacts: List<Conta
         binding.apply {
             letterFastscroller.textColor = activity.getProperTextColor().getColorStateList()
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
-            letterFastscrollerThumb.textColor = activity.getProperPrimaryColor().getContrastColor()
+            letterFastscrollerThumb.textColor = activity.getColor(R.color.escale_on_primary)
             letterFastscrollerThumb.thumbColor = activity.getProperPrimaryColor().getColorStateList()
 
             setupLetterFastScroller(contacts)

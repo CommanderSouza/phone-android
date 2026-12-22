@@ -8,7 +8,9 @@ import android.app.NotificationManager.IMPORTANCE_HIGH
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.telecom.Call
+import android.util.TypedValue
 import android.widget.RemoteViews
 import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.setText
@@ -82,6 +84,9 @@ class CallNotificationManager(private val context: Context) {
                 setOnClickPendingIntent(R.id.notification_decline_call, declinePendingIntent)
                 setOnClickPendingIntent(R.id.notification_accept_call, acceptPendingIntent)
 
+                colorButton(R.id.notification_decline_call, R.id.notification_decline_icon, R.color.escale_error, R.color.escale_on_error)
+                colorButton(R.id.notification_accept_call, R.id.notification_accept_icon, R.color.escale_primary, R.color.escale_on_primary)
+
                 if (callContactAvatar != null) {
                     setImageViewBitmap(
                         R.id.notification_thumbnail,
@@ -92,6 +97,7 @@ class CallNotificationManager(private val context: Context) {
 
             val builder = Notification.Builder(context, channelId)
                 .setSmallIcon(R.drawable.ic_phone_vector)
+                .setColor(context.getColor(R.color.escale_primary))
                 .setContentIntent(openAppPendingIntent)
                 .setCategory(Notification.CATEGORY_CALL)
                 .setCustomContentView(collapsedView)
@@ -110,6 +116,13 @@ class CallNotificationManager(private val context: Context) {
                 notificationManager.notify(CALL_NOTIFICATION_ID, notification)
             }
         }
+    }
+
+    /** The system draws the notification and does not know the launcher's palette or corners, so they are sent along. */
+    private fun RemoteViews.colorButton(button: Int, icon: Int, background: Int, content: Int) {
+        setColorStateList(button, "setBackgroundTintList", ColorStateList.valueOf(context.getColor(background)))
+        setColorStateList(icon, "setImageTintList", ColorStateList.valueOf(context.getColor(content)))
+        setViewOutlinePreferredRadius(button, context.resources.getDimension(R.dimen.escale_corner_extra_large), TypedValue.COMPLEX_UNIT_PX)
     }
 
     fun createNotificationChannel(isHighPriority: Boolean, channelId: String) {

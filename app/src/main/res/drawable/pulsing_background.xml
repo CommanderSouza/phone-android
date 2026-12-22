@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-
-    <solid
-        android:color="@android:color/white"/>
-
-    <size
-        android:width="@dimen/incoming_call_button_size"
-        android:height="@dimen/incoming_call_button_size"/>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/escale_corner_extra_large" />
+    <solid android:color="@color/escale_on_surface" />
+    <size android:width="@dimen/incoming_call_button_size" android:height="@dimen/incoming_call_button_size" />
 </shape>

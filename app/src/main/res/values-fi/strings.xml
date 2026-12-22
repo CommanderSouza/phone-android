@@ -8,7 +8,6 @@
     <string name="request_access">Pyydä käyttöoikeutta</string>
     <string name="remove_confirmation">Haluatko varmasti poistaa valitut kohteet puheluhistoriasta\?</string>
     <string name="clear_history_confirmation">Haluatko varmasti tyhjentää puheluhistorian täysin\?</string>
-    <string name="show_grouped_calls">Näytä ryhmitetyt puhelut</string>
     <string name="clear_call_history">Tyhjennä puheluhistoria</string>
     <string name="show_call_details">Näytä puhelun tiedot</string>
     <string name="dialpad">Numeronäppäimistö</string>
@@ -73,7 +72,7 @@
     <string name="audio_route_bluetooth">Bluetooth</string>
     <string name="faq_2_text">Järjestelmän rajoitusten vuoksi, hätäpuhelut voidaan soittaa vain järjestelmän oletuspuhelinsovelluksella. Varmistaaksesi hätäpuheluiden toiminnan, pidä oletuspuhelinsovellus asennettuna ja päälle kytkettynä.</string>
     <string name="faq_3_title">Minkä takia osa kontakteistani puuttuu?</string>
-    <string name="faq_3_text">Fossify Phone näyttää vain kontaktit joissa on puhelinnumero. Sovelluksessa ei näytetä kontakteja, joissa ei ole puhelinnumeroa.</string>
+    <string name="faq_3_text">Phone näyttää vain kontaktit joissa on puhelinnumero. Sovelluksessa ei näytetä kontakteja, joissa ei ole puhelinnumeroa.</string>
     <string name="call_notification_channel">Puhelun tila</string>
     <string name="call_notification_channel_high_priority">Puhelun tila (korkea prioriteetti)</string>
     <string name="calling_accounts">Puhelintilit</string>

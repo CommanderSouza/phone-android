@@ -8,7 +8,6 @@
     <string name="request_access">Taotle õigusi</string>
     <string name="remove_confirmation">Kas sa oled kindel, et soovid eemaldada valitud kirjed kõnede ajaloost\?</string>
     <string name="clear_history_confirmation">Kas sa oled kindel, et soovid eemaldada kõik kirjed kõnede ajaloost\?</string>
-    <string name="show_grouped_calls">Näita rühmitatud kõnesid</string>
     <string name="clear_call_history">Kustuta kõnede ajalugu</string>
     <string name="show_call_details">Näita kõne teavet</string>
     <string name="dialpad">Numbriklahvid</string>
@@ -71,7 +70,7 @@
     <string name="audio_route_bluetooth">Bluetooth</string>
     <string name="call_is_being_connected">Sinu kõne on ühendamisel…</string>
     <string name="faq_3_title">Miks mõned minu kontaktid pole rakenduses näha?</string>
-    <string name="faq_3_text">Fossify telefon näitab vaid kontakte, millega on seotud telefoninumber. Telefonikirjeta kontakte pole rakenduses näha.</string>
+    <string name="faq_3_text">telefon näitab vaid kontakte, millega on seotud telefoninumber. Telefonikirjeta kontakte pole rakenduses näha.</string>
     <string name="faq_2_text">Androidi süsteemi poolt seatud piirangute tõttu saab hädaabikõnesid teha vaid süsteemi vaikimisi telefonirakendusega. Selleks, et hädaabikõned alati toimiks, palun hoia süsteemi vaikimisi telefonirakendus paigaldatuna ja kasutatavana.</string>
     <string name="faq_2_title">Miks hädaabikõned ei toimi korralikult?</string>
     <string name="call_notification_channel">Kõne olek</string>

@@ -8,7 +8,6 @@
     <string name="request_access">Заявка за разрешение</string>
     <string name="remove_confirmation">Сигурни ли сте, че желаете да премахнете избраните елементи от дневника с обажданията\?</string>
     <string name="clear_history_confirmation">Сигурни ли сте, че желаете да премахнете всичко от дневника с обажданията\?</string>
-    <string name="show_grouped_calls">Групиране на обажданията</string>
     <string name="clear_call_history">Изчистване на дневника с обажданията</string>
     <string name="show_call_details">Подробности за обаждането</string>
     <string name="dialpad">Набиране на телефонни номера</string>
@@ -71,7 +70,7 @@
     <string name="audio_route_bluetooth">Bluetooth</string>
     <string name="call_is_being_connected">Свързване…</string>
     <string name="faq_2_title">Защо спешните обаждания не работят както трябва?</string>
-    <string name="faq_3_text">Fossify Phone показва само контактите с въведен телефонен номер. Тези с липсващ телефон не се показват.</string>
+    <string name="faq_3_text">Phone показва само контактите с въведен телефонен номер. Тези с липсващ телефон не се показват.</string>
     <string name="faq_2_text">Поради ограничения на системата спешните обаждания трябва да бъдат извършвани само през стандартното приложение „Телефон“. За да работят спешните обаждания нормално трябва системното приложение да е инсталирано и включено.</string>
     <string name="faq_3_title">Защо някои от контактите ми липсват в приложението?</string>
     <string name="call_notification_channel">Състояние на обаждането</string>

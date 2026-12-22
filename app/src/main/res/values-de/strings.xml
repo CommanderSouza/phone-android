@@ -8,7 +8,6 @@
     <string name="request_access">Zugriff anfordern</string>
     <string name="remove_confirmation">Sollen wirklich die ausgewählten Einträge aus der Anrufliste gelöscht werden\?</string>
     <string name="clear_history_confirmation">Soll wirklich die gesamte Anrufliste gelöscht werden\?</string>
-    <string name="show_grouped_calls">Gruppierte Anrufe anzeigen</string>
     <string name="clear_call_history">Anrufliste löschen</string>
     <string name="show_call_details">Anrufdetails anzeigen</string>
     <string name="dialpad">Wähltastenfeld</string>
@@ -72,7 +71,7 @@
     <string name="call_is_being_connected">Dein Anruf wird verbunden …</string>
     <string name="faq_3_title">Warum fehlen einige meiner Kontakte in der App?</string>
     <string name="faq_2_text">Aufgrund von Systemeinschränkungen können Notrufe nur über die Standardtelefonie-App des Systems getätigt werden. Um sicherzustellen, dass Notrufe ordnungsgemäß funktionieren, musst du die System-App installiert und aktiviert lassen.</string>
-    <string name="faq_3_text">Fossify Phone zeigt nur Kontakte an, die mit einer Telefonnummer verknüpft sind. Kontakte ohne Telefonnummer werden in der App nicht angezeigt.</string>
+    <string name="faq_3_text">Phone zeigt nur Kontakte an, die mit einer Telefonnummer verknüpft sind. Kontakte ohne Telefonnummer werden in der App nicht angezeigt.</string>
     <string name="faq_2_title">Warum funktionieren Notrufe nicht richtig?</string>
     <string name="call_notification_channel">Anrufstatus</string>
     <string name="call_notification_channel_high_priority">Anrufstatus (hohe Priorität)</string>
