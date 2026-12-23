@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Call recording. Apart from strings.xml, so that upstream's keeps merging. -->
+<resources>
+    <string name="call_recording">Gravação de chamadas</string>
+    <string name="recordings">Gravações</string>
+    <string name="record_call">Gravar chamada</string>
+    <string name="stop_recording">Parar a gravação</string>
+    <string name="recording_state_off">Não está gravando</string>
+    <string name="recording_state_starting">Começando a gravar…</string>
+    <string name="recording_state_on">Gravando %s</string>
+    <string name="recording_state_paused">Gravação pausada em %s</string>
+    <string name="recording_state_saving">Salvando a gravação…</string>
+    <string name="recording_saved">Gravação salva</string>
+
+    <string name="recorder_problem_title">Chamada não gravada</string>
+    <string name="recorder_not_installed">A gravação precisa do aplicativo gratuito Shizuku: o próprio Android não deixa nenhum aplicativo de telefone ouvir os dois lados da chamada. Instale-o, inicie-o e permita o Phone nele.</string>
+    <string name="recorder_not_running">O Shizuku não está em execução. Abra-o e inicie-o: isso é necessário de novo sempre que o telefone reinicia.</string>
+    <string name="recorder_not_allowed">O Phone ainda não pode usar o Shizuku. Sem isso não dá para gravar chamadas.</string>
+    <string name="recorder_no_answer">O Shizuku não respondeu. Abra-o e veja se está em execução.</string>
+    <string name="recorder_no_folder">Não é possível gravar na pasta das gravações. Escolha-a de novo nas configurações de gravação de chamadas.</string>
+    <string name="recorder_no_start">Este telefone não deixou a gravação começar. Outra fonte de som nas configurações de gravação de chamadas pode funcionar.</string>
+    <string name="recorder_no_sound">A gravação estava sem som e foi interrompida. Outra fonte de som nas configurações de gravação de chamadas pode funcionar.</string>
+    <string name="recorder_read_failed">A gravação parou por causa de um erro. O que foi gravado até então está salvo.</string>
+    <string name="recorder_shizuku_stopped">O Shizuku parou, e a gravação também. O que foi gravado até então está salvo, se puder ser reproduzido.</string>
+    <string name="recorder_damaged">A gravação não foi concluída e não pode ser reproduzida.</string>
+    <string name="recorder_get_shizuku">Obter o Shizuku</string>
+    <string name="recorder_open_shizuku">Abrir o Shizuku</string>
+    <string name="recorder_allow">Permitir</string>
+    <string name="recorder_ready">Em execução, e o Phone está permitido</string>
+
+    <string name="recorder_automatic">Gravação automática</string>
+    <string name="recorder_incoming">Gravar chamadas recebidas</string>
+    <string name="recorder_outgoing">Gravar chamadas feitas</string>
+    <string name="recorder_whose_incoming">Chamadas recebidas de</string>
+    <string name="recorder_whose_outgoing">Chamadas feitas para</string>
+    <string name="recorder_everyone">Todos</string>
+    <string name="recorder_unknown">Só números fora dos contatos</string>
+    <string name="recorder_except_chosen">Todos, exceto contatos escolhidos</string>
+    <string name="recorder_only_chosen">Só contatos escolhidos</string>
+    <string name="recorder_chosen">Contatos escolhidos</string>
+    <string name="recorder_chosen_incoming">Contatos escolhidos, recebidas</string>
+    <string name="recorder_chosen_outgoing">Contatos escolhidos, feitas</string>
+    <string name="recorder_chosen_none">Nenhum ainda</string>
+    <string name="recorder_add_contact">Adicionar contato</string>
+    <string name="recorder_ignore_hidden">Não gravar números ocultos</string>
+
+    <string name="recorder_files">Arquivos</string>
+    <string name="recorder_folder">Pasta</string>
+    <string name="recorder_folder_other">Escolher outra pasta…</string>
+    <string name="recorder_format">Formato</string>
+    <string name="recorder_format_opus">Opus (.ogg): pequeno, e legível mesmo se interrompido</string>
+    <string name="recorder_format_aac">AAC (.m4a): toca em aparelhos mais antigos</string>
+    <string name="recorder_quality">Qualidade</string>
+    <string name="recorder_quality_standard">Padrão, %d kbit/s</string>
+    <string name="recorder_quality_high">Alta, %d kbit/s</string>
+    <string name="recorder_quality_best">Máxima, %d kbit/s</string>
+    <string name="recorder_file_name">Nome do arquivo</string>
+    <string name="recording_file_name_pattern">Modelo</string>
+    <string name="recording_file_name_example">Exemplo: %s</string>
+    <string name="recording_file_name_tags">Estas partes são preenchidas: %s</string>
+    <string name="recording_file_name_name">Ana Silva</string>
+    <string name="recorder_default">Padrão</string>
+
+    <string name="recorder_sound">Som</string>
+    <string name="recorder_source">Fonte de som</string>
+    <string name="recording_source_voice_call">A chamada, os dois lados (recomendado)</string>
+    <string name="recording_source_uplink_downlink">Seu lado e o outro lado, captados separados</string>
+    <string name="recording_source_mic_communication_downlink">Microfone e o outro lado</string>
+    <string name="recording_source_mic_recognition_downlink">Microfone sem tratamento e o outro lado</string>
+    <string name="recording_source_mic_communication">Só o microfone</string>
+    <string name="recording_source_mic_recognition">Só o microfone sem tratamento</string>
+    <string name="recording_source_uplink">Só o seu lado</string>
+    <string name="recording_source_downlink">Só o outro lado</string>
+    <string name="recorder_split">Você à esquerda, o outro lado à direita</string>
+
+    <string name="recorder_about">Sobre</string>
+    <string name="recorder_law">Antes de gravar</string>
+    <string name="recorder_law_text">Em muitos lugares é preciso avisar a outra pessoa, ou pedir. As gravações são arquivos comuns, que outros aplicativos com acesso à pasta podem abrir.</string>
+    <string name="recorder_credit">Baseado no ShizuCallRecorder, de kitsumed</string>
+    <string name="recorder_credit_text">A gravação de chamadas é uma cópia modificada (um fork) do ShizuCallRecorder, disponível em https://github.com/kitsumed/ShizuCallRecorder. O autor dele não participa deste aplicativo.</string>
+    <string name="recorder_credit_title">De onde vem a gravação de chamadas?</string>
+
+    <string name="recordings_empty">Nenhuma gravação ainda. Toque no botão de gravar durante uma chamada ou ative a gravação automática nas configurações.</string>
+    <string name="recording_position">Posição na gravação</string>
+    <string name="recording_play">Reproduzir</string>
+    <string name="recording_pause">Pausar</string>
+    <string name="recording_share_of">Compartilhar a gravação de %s</string>
+    <string name="recording_delete_of">Excluir a gravação de %s</string>
+    <string name="recording_delete_question">Excluir esta gravação? O arquivo não poderá ser recuperado.</string>
+    <string name="recording_not_deleted">Não foi possível excluir a gravação</string>
+    <string name="recording_not_playable">Não é possível reproduzir esta gravação</string>
+    <string name="recording_incoming">Chamada recebida</string>
+    <string name="recording_outgoing">Chamada feita</string>
+</resources>

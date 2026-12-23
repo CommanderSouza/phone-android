@@ -21,3 +21,10 @@
     public static <1> INSTANCE;
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# Call recording: Shizuku starts the service by its name in another process, and both sides talk through the AIDL.
+# In that process, Android also calls methods of ours that override hidden ones, by name.
+-keep class local.phone.recording.shell.** { *; }
+-keep class local.phone.recording.IRecorder** { *; }
+-keep class local.phone.recording.plan.** { *; }
+-dontwarn android.content.IContentProvider

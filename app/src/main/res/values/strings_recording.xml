@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Call recording. Apart from strings.xml, so that upstream's keeps merging. -->
+<resources>
+    <string name="call_recording">Call recording</string>
+    <string name="recordings">Recordings</string>
+    <string name="record_call">Record call</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="recording_state_off">Not recording</string>
+    <string name="recording_state_starting">Starting to record…</string>
+    <string name="recording_state_on">Recording %s</string>
+    <string name="recording_state_paused">Recording paused at %s</string>
+    <string name="recording_state_saving">Saving the recording…</string>
+    <string name="recording_saved">Recording saved</string>
+
+    <string name="recorder_problem_title">Call not recorded</string>
+    <string name="recorder_not_installed">Recording needs the free Shizuku app: Android itself lets no phone app hear both sides of a call. Install it, start it and allow Phone in it.</string>
+    <string name="recorder_not_running">Shizuku is not running. Open it and start it: this is needed again after each restart of the phone.</string>
+    <string name="recorder_not_allowed">Phone may not use Shizuku yet. Without it calls cannot be recorded.</string>
+    <string name="recorder_no_answer">Shizuku did not answer. Open it and see if it is running.</string>
+    <string name="recorder_no_folder">The recordings folder cannot be written to. Choose it again in the call recording settings.</string>
+    <string name="recorder_no_start">This phone did not let the recording start. Another sound source in the call recording settings may work.</string>
+    <string name="recorder_no_sound">The recording had no sound and was stopped. Another sound source in the call recording settings may work.</string>
+    <string name="recorder_read_failed">The recording stopped because of an error. What was recorded until then is saved.</string>
+    <string name="recorder_shizuku_stopped">Shizuku stopped, and the recording with it. What was recorded until then is saved, if it can be played.</string>
+    <string name="recorder_damaged">The recording was not finished and cannot be played.</string>
+    <string name="recorder_get_shizuku">Get Shizuku</string>
+    <string name="recorder_open_shizuku">Open Shizuku</string>
+    <string name="recorder_allow">Allow</string>
+    <string name="recorder_ready">Running, and Phone is allowed</string>
+
+    <string name="recorder_automatic">Automatic recording</string>
+    <string name="recorder_incoming">Record incoming calls</string>
+    <string name="recorder_outgoing">Record outgoing calls</string>
+    <string name="recorder_whose_incoming">Incoming calls from</string>
+    <string name="recorder_whose_outgoing">Outgoing calls to</string>
+    <string name="recorder_everyone">Everyone</string>
+    <string name="recorder_unknown">Only numbers not in the contacts</string>
+    <string name="recorder_except_chosen">Everyone except chosen contacts</string>
+    <string name="recorder_only_chosen">Only chosen contacts</string>
+    <string name="recorder_chosen">Chosen contacts</string>
+    <string name="recorder_chosen_incoming">Chosen contacts, incoming</string>
+    <string name="recorder_chosen_outgoing">Chosen contacts, outgoing</string>
+    <string name="recorder_chosen_none">None yet</string>
+    <string name="recorder_add_contact">Add contact</string>
+    <string name="recorder_ignore_hidden">Do not record hidden numbers</string>
+
+    <string name="recorder_files">Files</string>
+    <string name="recorder_folder">Folder</string>
+    <string name="recorder_folder_other">Choose another folder…</string>
+    <string name="recorder_format">Format</string>
+    <string name="recorder_format_opus">Opus (.ogg): small, and readable even if cut off</string>
+    <string name="recorder_format_aac">AAC (.m4a): plays on older devices</string>
+    <string name="recorder_quality">Quality</string>
+    <string name="recorder_quality_standard">Standard, %d kbit/s</string>
+    <string name="recorder_quality_high">High, %d kbit/s</string>
+    <string name="recorder_quality_best">Best, %d kbit/s</string>
+    <string name="recorder_file_name">File name</string>
+    <string name="recording_file_name_pattern">Pattern</string>
+    <string name="recording_file_name_example">Example: %s</string>
+    <string name="recording_file_name_tags">These parts are filled in: %s</string>
+    <string name="recording_file_name_name">Ana Silva</string>
+    <string name="recorder_default">Default</string>
+
+    <string name="recorder_sound">Sound</string>
+    <string name="recorder_source">Sound source</string>
+    <string name="recording_source_voice_call">The call, both sides (recommended)</string>
+    <string name="recording_source_uplink_downlink">Your side and the other side, taken apart</string>
+    <string name="recording_source_mic_communication_downlink">Microphone and the other side</string>
+    <string name="recording_source_mic_recognition_downlink">Unprocessed microphone and the other side</string>
+    <string name="recording_source_mic_communication">Microphone only</string>
+    <string name="recording_source_mic_recognition">Unprocessed microphone only</string>
+    <string name="recording_source_uplink">Your side only</string>
+    <string name="recording_source_downlink">The other side only</string>
+    <string name="recorder_split">You on the left, the other side on the right</string>
+
+    <string name="recorder_about">About</string>
+    <string name="recorder_law">Before you record</string>
+    <string name="recorder_law_text">In many places you must tell the other person, or ask. Recordings are plain files that other apps with access to the folder can open.</string>
+    <string name="recorder_credit">Based on ShizuCallRecorder by kitsumed</string>
+    <string name="recorder_credit_text">Call recording is a modified copy (a fork) of ShizuCallRecorder, available at https://github.com/kitsumed/ShizuCallRecorder. Its author has no part in this app.</string>
+    <string name="recorder_credit_title">Where does call recording come from?</string>
+
+    <string name="recordings_empty">No recordings yet. Tap the record button during a call, or turn on automatic recording in the settings.</string>
+    <string name="recording_position">Position in the recording</string>
+    <string name="recording_play">Play</string>
+    <string name="recording_pause">Pause</string>
+    <string name="recording_share_of">Share the recording of %s</string>
+    <string name="recording_delete_of">Delete the recording of %s</string>
+    <string name="recording_delete_question">Delete this recording? The file is gone for good.</string>
+    <string name="recording_not_deleted">The recording could not be deleted</string>
+    <string name="recording_not_playable">This recording cannot be played</string>
+    <string name="recording_incoming">Incoming call</string>
+    <string name="recording_outgoing">Outgoing call</string>
+</resources>

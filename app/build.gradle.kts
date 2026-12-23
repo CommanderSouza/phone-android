@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     alias(libs.plugins.android)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.kotlinParcelize)
     alias(libs.plugins.detekt)
 }
 
@@ -43,6 +44,7 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+        aidl = true
     }
 
     buildTypes {
@@ -120,5 +122,9 @@ dependencies {
     implementation(libs.eventbus)
     implementation(libs.libphonenumber)
     implementation(libs.geocoder)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+    compileOnly(project(":hidden-stubs"))
+    testImplementation(libs.junit)
     detektPlugins(libs.compose.detekt)
 }

@@ -16,6 +16,7 @@ dependencyResolutionManagement {
     }
 }
 include(":app")
+include(":hidden-stubs")
 
 // Escale's fork of Fossify Commons, built from the submodule.
 includeBuild("commons") {
