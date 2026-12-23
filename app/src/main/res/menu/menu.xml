@@ -35,6 +35,11 @@
         android:title="@string/column_count"
         app:showAsAction="never" />
     <item
+        android:id="@+id/recordings"
+        android:icon="@drawable/sym_radio_button_checked"
+        android:title="@string/recordings"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/settings"
         android:icon="@drawable/ic_settings_cog_vector"
         android:title="@string/settings"

@@ -32,6 +32,8 @@
     <queries>
         <package android:name="local.contacts.android.debug" />
         <package android:name="local.contacts.android" />
+        <!-- For call recording -->
+        <package android:name="moe.shizuku.privileged.api" />
 
         <!-- Required for loading contact accounts -->
         <intent>
@@ -215,6 +217,29 @@
                 <action android:name="android.telecom.action.SHOW_MISSED_CALLS_NOTIFICATION" />
             </intent-filter>
         </receiver>
+
+        <activity
+            android:name="local.phone.recording.RecorderSettingsActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/call_recording"
+            android:parentActivityName=".activities.SettingsActivity" />
+
+        <activity
+            android:name="local.phone.recording.RecordingsActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/recordings"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <!-- Shizuku hands its connection over here, for call recording -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <!-- Checks that it is Escale who asks: ShareWithEscale -->
         <provider

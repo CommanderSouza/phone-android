@@ -7,6 +7,7 @@ import android.view.Menu
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import local.phone.recording.RecorderSettingsActivity
 import org.fossify.commons.activities.ManageBlockedNumbersActivity
 import org.fossify.commons.dialogs.ChangeDateTimeFormatDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
@@ -95,6 +96,7 @@ class SettingsActivity : SimpleActivity() {
         setupLanguage()
         setupManageBlockedNumbers()
         setupManageSpeedDial()
+        setupCallRecording()
         setupChangeDateTimeFormat()
         setupFontSize()
         setupManageShownTabs()
@@ -188,6 +190,12 @@ class SettingsActivity : SimpleActivity() {
             Intent(this, ManageSpeedDialActivity::class.java).apply {
                 startActivity(this)
             }
+        }
+    }
+
+    private fun setupCallRecording() {
+        binding.settingsCallRecordingHolder.setOnClickListener {
+            startActivity(Intent(this, RecorderSettingsActivity::class.java))
         }
     }
 
