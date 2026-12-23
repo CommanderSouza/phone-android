@@ -12,6 +12,8 @@ import android.content.res.ColorStateList
 import android.telecom.Call
 import android.util.TypedValue
 import android.widget.RemoteViews
+import local.phone.recording.CallRecorder
+import local.phone.recording.RecorderState
 import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.setText
 import org.fossify.commons.extensions.setVisibleIf
@@ -24,6 +26,7 @@ class CallNotificationManager(private val context: Context) {
         private const val CALL_NOTIFICATION_ID = 42
         private const val ACCEPT_CALL_CODE = 0
         private const val DECLINE_CALL_CODE = 1
+        private const val RECORD_CALL_CODE = 2
     }
 
     private val notificationManager = context.notificationManager
@@ -63,6 +66,10 @@ class CallNotificationManager(private val context: Context) {
                     PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_MUTABLE
                 )
 
+            val recordPendingIntent = PendingIntent.getBroadcast(
+                context, RECORD_CALL_CODE, Intent(context, CallActionReceiver::class.java).setAction(RECORD_CALL), PendingIntent.FLAG_IMMUTABLE
+            )
+
             var callerName = callContact.name.ifEmpty { context.getString(R.string.unknown_caller) }
             if (callContact.numberLabel.isNotEmpty()) {
                 callerName += " - ${callContact.numberLabel}"
@@ -86,6 +93,13 @@ class CallNotificationManager(private val context: Context) {
 
                 colorButton(R.id.notification_decline_call, R.id.notification_decline_icon, R.color.escale_error, R.color.escale_on_error)
                 colorButton(R.id.notification_accept_call, R.id.notification_accept_icon, R.color.escale_primary, R.color.escale_on_primary)
+
+                val isRecording = CallRecorder.state != RecorderState.Idle
+                setVisibleIf(R.id.notification_record_call, CallRecorder.isAvailable)
+                setOnClickPendingIntent(R.id.notification_record_call, recordPendingIntent)
+                setImageViewResource(R.id.notification_record_icon, if (isRecording) R.drawable.sym_stop_circle else R.drawable.sym_radio_button_checked)
+                setContentDescription(R.id.notification_record_call, context.getString(if (isRecording) R.string.stop_recording else R.string.record_call))
+                colorButton(R.id.notification_record_call, R.id.notification_record_icon, R.color.escale_secondary_container, R.color.escale_on_secondary_container)
 
                 if (callContactAvatar != null) {
                     setImageViewBitmap(

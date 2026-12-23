@@ -18,13 +18,16 @@ import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.postDelayed
 import androidx.core.view.children
 import androidx.core.view.setPadding
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
+import local.phone.recording.RecordButton
 import org.fossify.commons.escale.avatarColors
 import org.fossify.commons.escale.getSimColor
 import org.fossify.commons.extensions.*
@@ -65,6 +68,9 @@ class CallActivity : SimpleActivity() {
     private var dialpadHeight = 0f
 
     private var audioRouteChooserDialog: DynamicBottomSheetChooserDialog? = null
+    private val recordButton by lazy {
+        RecordButton(this, binding.callRecord, binding.callRecordStatus) { !isCallEnded && !binding.dialpadWrapper.isVisible() }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,6 +102,12 @@ class CallActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         updateState()
+        recordButton.start()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        recordButton.stop()
     }
 
     override fun onDestroy() {
@@ -237,7 +249,7 @@ class CallActivity : SimpleActivity() {
 
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
-            callToggleHold, callAdd, callSwap, callMerge, callManage
+            callToggleHold, callAdd, callSwap, callMerge, callManage, callRecord
         ).forEach { imageView ->
             imageView.setOnLongClickListener {
                 if (!imageView.contentDescription.isNullOrEmpty()) {
@@ -538,7 +550,10 @@ class CallActivity : SimpleActivity() {
 
     private fun hideDialpad() {
         binding.dialpadWrapper.animate()
-            .withEndAction { binding.dialpadWrapper.beGone() }
+            .withEndAction {
+                binding.dialpadWrapper.beGone()
+                recordButton.update()
+            }
             .setInterpolator(AccelerateDecelerateInterpolator())
             .setDuration(200L)
             .alpha(0f)
@@ -658,6 +673,10 @@ class CallActivity : SimpleActivity() {
             }
 
             callManage.beVisibleIf(!isCallEnded && call.hasCapability(Call.Details.CAPABILITY_MANAGE_CONFERENCE))
+            // With the record button there is a seventh one, in a third row.
+            ongoingCallHolder.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                matchConstraintMaxHeight = resources.getDimensionPixelSize(if (callManage.isVisible()) R.dimen.call_control_max_height_manage else R.dimen.call_control_max_height)
+            }
             setActionButtonEnabled(callSwap, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
             setActionButtonEnabled(callMerge, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
         }
@@ -679,6 +698,7 @@ class CallActivity : SimpleActivity() {
         }
 
         updateCallAudioState(CallManager.getCallAudioRoute())
+        recordButton.update()
     }
 
     private fun updateCallOnHoldState(call: Call?) {

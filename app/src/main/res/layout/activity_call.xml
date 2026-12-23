@@ -56,6 +56,20 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <TextView
+        android:id="@+id/call_record_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/activity_margin"
+        android:textColor="@color/escale_error"
+        android:textSize="@dimen/call_status_text_size"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/on_hold_status_holder"
+        tools:text="Recording 00:12"
+        tools:visibility="visible" />
+
     <ImageView
         android:id="@+id/caller_avatar"
         android:layout_width="0dp"
@@ -67,7 +81,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_max="@dimen/caller_avatar_max_size"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/on_hold_status_holder"
+        app:layout_constraintTop_toBottomOf="@id/call_record_status"
         app:layout_constraintVertical_chainStyle="packed"
         tools:background="@drawable/circle_background"
         tools:padding="16dp"
@@ -191,7 +205,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginHorizontal="@dimen/medium_margin"
-            app:constraint_referenced_ids="call_toggle_microphone,call_toggle_speaker,call_dialpad,call_toggle_hold,call_add,call_manage,call_swap,call_merge"
+            app:constraint_referenced_ids="call_toggle_microphone,call_toggle_speaker,call_dialpad,call_toggle_hold,call_add,call_manage,call_swap,call_merge,call_record"
             app:flow_horizontalGap="@dimen/activity_margin"
             app:flow_maxElementsWrap="3"
             app:flow_verticalGap="@dimen/activity_margin"
@@ -289,6 +303,19 @@
             android:src="@drawable/ic_call_merge_vector"
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintHeight_max="@dimen/call_control_button_size" />
+
+        <ImageView
+            android:id="@+id/call_record"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/escale_button_background"
+            android:contentDescription="@string/record_call"
+            android:padding="@dimen/activity_margin"
+            android:src="@drawable/sym_radio_button_checked"
+            android:visibility="gone"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHeight_max="@dimen/call_control_button_size"
+            tools:visibility="visible" />
 
         <androidx.constraintlayout.widget.Group
             android:id="@+id/controls_single_call"

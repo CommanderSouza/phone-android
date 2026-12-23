@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="call_control_max_height_manage">264dp</dimen>
+    <dimen name="recordings_empty_symbol">64dp</dimen>
+    <dimen name="recordings_gap">2dp</dimen>
+</resources>
