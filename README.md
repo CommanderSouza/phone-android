@@ -6,7 +6,7 @@ Phone makes and takes the calls of an Android phone. It is a fork of
 [Contacts](https://github.com/CommanderSouza/contacts-android) and
 [Messages](https://github.com/CommanderSouza/messages-android). It does not use the network.
 
-<img src="docs/screenshot.png" alt="Phone: the call history, a call and the dialpad" width="620">
+<img src="docs/screenshot.png" alt="Phone: the main screen, and the settings in the dark theme" width="480">
 
 ## Features
 
