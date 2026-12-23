@@ -14,6 +14,8 @@ Phone makes and takes the calls of an Android phone. It is a fork of
 - **Call history**, contacts and favorites, a dialpad that finds people by letters, and speed dial.
 - **Missed calls** in a notification of its own, with "Call back" and "Message".
 - **Blocked numbers**, by number or pattern, unknown and hidden callers too.
+- **Call recording**, both sides, with a button during the call or on its own by rules, with the help of
+  [Shizuku](https://shizuku.rikka.app/): [how it works](docs/call-recording.md).
 - **Private contacts** from Contacts, by name, if you allow it there.
 - **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours. The call
   notification has them too.
@@ -41,7 +43,8 @@ signed with the key in `~/.secrets/`.
 
 ## License
 
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE). The files taken from ShizuCallRecorder have
+[additional terms](licenses/ShizuCallRecorder.txt), as section 7 allows.
 
 ## Credits
 
@@ -49,5 +52,10 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
   helps: nearly all of this app.
 - [Simple Dialer](https://github.com/SimpleMobileTools/Simple-Dialer) (GPL-3.0) by Tibor Kaputa: where
   Fossify's began.
+- [ShizuCallRecorder](https://github.com/kitsumed/ShizuCallRecorder) (GPL-3.0 with additional terms) by kitsumed:
+  call recording is a modified copy of its recording engine and rules.
+- [scrcpy](https://github.com/Genymobile/scrcpy) (Apache-2.0) by Genymobile: how a shell process records sound,
+  through ShizuCallRecorder.
+- [Shizuku](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaW: the way to such a process.
 - [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0): the icons.
 - The libraries both use are listed in the app, under About, Third-party licences.
