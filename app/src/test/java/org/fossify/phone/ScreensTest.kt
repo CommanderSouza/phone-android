@@ -10,8 +10,10 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import local.phone.recording.RecorderSettingsActivity
 import local.phone.recording.RecordingsActivity
+import org.fossify.phone.activities.DialpadActivity
 import org.fossify.phone.activities.MainActivity
 import org.fossify.phone.activities.SettingsActivity
+import org.fossify.phone.extensions.config
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,7 +43,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
             Manifest.permission.WRITE_CALL_LOG, Manifest.permission.CALL_PHONE, Manifest.permission.POST_NOTIFICATIONS,
         )
         SampleLook.use(context, corner)
-        // Phone works only as the default phone app; the call history stays empty on the JVM.
+        // Phone works only as the default phone app.
         val roles = context.getSystemService(android.app.role.RoleManager::class.java)
         shadowOf(roles).addAvailableRole(android.app.role.RoleManager.ROLE_DIALER)
         shadowOf(roles).addHeldRole(android.app.role.RoleManager.ROLE_DIALER)
@@ -69,6 +71,28 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun main() = shoot("main", Robolectric.buildActivity(MainActivity::class.java).setup().get())
+
+    /** The call history, with made-up calls. */
+    @Test
+    fun recents() {
+        SampleCalls.use()
+        shoot("recents", history())
+    }
+
+    @Test
+    fun recentsEmpty() = shoot("recents_empty", history())
+
+    private fun history(): Activity {
+        context.config.defaultTab = org.fossify.commons.helpers.TAB_CALL_HISTORY
+        return Robolectric.buildActivity(MainActivity::class.java).setup().get()
+    }
+
+    @Test
+    fun dialpad() {
+        val activity = Robolectric.buildActivity(DialpadActivity::class.java).setup().get()
+        activity.findViewById<android.widget.EditText>(R.id.dialpad_input).setText("35991")
+        shoot("dialpad", activity)
+    }
 
     @Test
     fun settings() = shoot("settings", Robolectric.buildActivity(SettingsActivity::class.java).setup().get())
