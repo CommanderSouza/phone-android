@@ -8,6 +8,8 @@ import android.content.Context
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
+import local.phone.recording.RecorderSettingsActivity
+import local.phone.recording.RecordingsActivity
 import org.fossify.phone.activities.MainActivity
 import org.fossify.phone.activities.SettingsActivity
 import org.junit.Before
@@ -70,6 +72,26 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun settings() = shoot("settings", Robolectric.buildActivity(SettingsActivity::class.java).setup().get())
+
+    @Test
+    fun recordingSettings() = shoot("recording_settings", Robolectric.buildActivity(RecorderSettingsActivity::class.java).setup().get())
+
+    @Test
+    fun recordings() = shoot("recordings", Robolectric.buildActivity(RecordingsActivity::class.java).setup().get())
+
+    /** The layout during a call: without one the activity closes itself. */
+    @Test
+    fun call() {
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        activity.setContentView(R.layout.activity_call)
+        for (id in listOf(R.id.ongoing_call_holder, R.id.controls_single_call, R.id.call_end, R.id.call_record, R.id.call_record_status)) {
+            activity.findViewById<android.view.View>(id).visibility = android.view.View.VISIBLE
+        }
+        for ((id, text) in listOf(R.id.call_record_status to "Recording 00:12", R.id.caller_name_label to "Ana Lima", R.id.caller_number to "+55 35 90000-0000", R.id.call_status_label to "01:24")) {
+            activity.findViewById<android.widget.TextView>(id).text = text
+        }
+        shoot("call", activity)
+    }
 
     companion object {
         @JvmStatic

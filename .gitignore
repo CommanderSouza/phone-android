@@ -9,3 +9,4 @@
 .kotlin/
 /dist/
 /.claude/
+/hidden-stubs/build
