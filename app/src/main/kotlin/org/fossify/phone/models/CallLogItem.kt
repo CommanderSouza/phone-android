@@ -1,7 +1,5 @@
 package org.fossify.phone.models
 
-import org.fossify.commons.helpers.DAY_SECONDS
-
 sealed class CallLogItem {
     data class Date(
         val timestamp: Long,
@@ -10,7 +8,8 @@ sealed class CallLogItem {
 
     fun getItemId(): Int {
         return when (this) {
-            is Date -> -(timestamp / (DAY_SECONDS * 1000L)).toInt()
+            // From the local day, as the calls are grouped: two local days can share one UTC day.
+            is Date -> -dayCode.filter(Char::isDigit).toInt()
             is RecentCall -> id
         }
     }
