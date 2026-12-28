@@ -3,9 +3,6 @@ package local.phone.recording
 
 import android.content.ClipData
 import android.content.Intent
-import android.content.res.ColorStateList
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.text.format.DateUtils
 import android.view.ViewGroup
@@ -182,17 +179,6 @@ class RecordingsActivity : SimpleActivity() {
             recordingDelete.contentDescription = getString(R.string.recording_delete_of, title)
             recordingDelete.setOnClickListener { delete(recording) }
             root.setOnClickListener { playback.play(recording) }
-            card(root, first = position == 0, last = position == recordings.lastIndex)
-        }
-
-        /** The list is one group of cards: round at its ends, nearly square between the rows. */
-        private fun card(row: ViewGroup, first: Boolean, last: Boolean) {
-            val outer = resources.getDimension(R.dimen.escale_corner_medium)
-            val inner = resources.getDimension(R.dimen.escale_corner_extra_small)
-            val radii = FloatArray(8) { if (if (it < 4) first else last) outer else inner }
-            val shape = GradientDrawable().apply { setColor(getColor(R.color.escale_surface_container)); cornerRadii = radii }
-            row.background = RippleDrawable(ColorStateList.valueOf(getColor(R.color.you_ripple_color)), shape, null)
-            (row.layoutParams as ViewGroup.MarginLayoutParams).topMargin = if (first) 0 else resources.getDimensionPixelSize(R.dimen.recordings_gap)
         }
     }
 }

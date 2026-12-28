@@ -57,10 +57,9 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
 
     override fun setupColors(textColor: Int, primaryColor: Int, properPrimaryColor: Int) {
         binding.apply {
-            fragmentPlaceholder.setTextColor(textColor)
             (fragmentList.adapter as? MyRecyclerViewAdapter)?.updateTextColor(textColor)
 
-            letterFastscroller.textColor = textColor.getColorStateList()
+            letterFastscroller.textColor = context.getColor(R.color.escale_on_surface_variant).getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
             letterFastscrollerThumb.textColor = context.getColor(R.color.escale_on_primary)
@@ -215,11 +214,15 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
 
         val layoutManager = if (viewType == VIEW_TYPE_GRID) {
             binding.letterFastscroller.beGone()
+            setLettersGutter(0)
             MyGridLayoutManager(context, spanCount)
         } else {
             binding.letterFastscroller.beVisible()
+            setLettersGutter(resources.getDimensionPixelSize(R.dimen.letters_gutter))
             MyLinearLayoutManager(context)
         }
         binding.fragmentList.layoutManager = layoutManager
     }
+
+    private fun setLettersGutter(width: Int) = binding.fragmentList.apply { setPaddingRelative(paddingStart, paddingTop, width, paddingBottom) }
 }

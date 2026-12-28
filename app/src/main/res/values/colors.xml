@@ -2,6 +2,11 @@
 <resources>
     <color name="ic_launcher_background">#1D4A3A</color>
 
+    <!-- To answer and to end a call: never the palette's, so that they stay green and red, on light and dark screens -->
+    <color name="call_accept">#2E7D32</color>
+    <color name="call_end">#D32F2F</color>
+    <color name="call_on_button">#FFFFFF</color>
+
     <color name="color_missed_call">@color/escale_error</color>
     <color name="color_outgoing_call">@color/escale_primary</color>
     <color name="color_incoming_call">@color/escale_tertiary</color>

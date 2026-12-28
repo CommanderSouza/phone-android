@@ -26,6 +26,7 @@
         android:title="@string/add_number_to_contact" />
     <item
         android:id="@+id/cab_copy_number"
+        android:icon="@drawable/ic_copy_vector"
         android:title="@string/copy_number_to_clipboard" />
     <item
         android:id="@+id/cab_show_call_details"
@@ -33,6 +34,7 @@
         android:title="@string/show_call_details" />
     <item
         android:id="@+id/cab_remove_default_sim"
+        android:icon="@drawable/ic_sim_vector"
         android:title="@string/unset_default_sim" />
     <item
         android:id="@+id/cab_block_number"

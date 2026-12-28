@@ -13,7 +13,6 @@ import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.extensions.normalizeString
-import org.fossify.commons.extensions.underlineText
 import org.fossify.commons.helpers.ContactsHelper
 import org.fossify.commons.helpers.MyContactsContentProvider
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
@@ -60,7 +59,6 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
 
         binding.fragmentPlaceholder2.apply {
             text = context.getString(placeholderActionResId)
-            underlineText()
             setOnClickListener {
                 if (context.hasPermission(PERMISSION_READ_CONTACTS)) {
                     activity?.launchCreateNewContactIntent()
@@ -74,10 +72,8 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
     override fun setupColors(textColor: Int, primaryColor: Int, properPrimaryColor: Int) {
         binding.apply {
             (fragmentList.adapter as? MyRecyclerViewAdapter)?.updateTextColor(textColor)
-            fragmentPlaceholder.setTextColor(textColor)
-            fragmentPlaceholder2.setTextColor(properPrimaryColor)
 
-            letterFastscroller.textColor = textColor.getColorStateList()
+            letterFastscroller.textColor = context.getColor(R.color.escale_on_surface_variant).getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
             letterFastscrollerThumb.textColor = context.getColor(R.color.escale_on_primary)

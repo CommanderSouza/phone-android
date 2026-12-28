@@ -84,9 +84,9 @@ class MainActivity : SimpleActivity() {
                     startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
                 }
 
-                snackbar.setBackgroundTint(getProperBackgroundColor().darkenColor())
-                snackbar.setTextColor(getProperTextColor())
-                snackbar.setActionTextColor(getProperTextColor())
+                snackbar.setBackgroundTint(getColor(R.color.escale_inverse_surface))
+                snackbar.setTextColor(getColor(R.color.escale_inverse_on_surface))
+                snackbar.setActionTextColor(getColor(R.color.escale_inverse_primary))
                 snackbar.show()
             }
 
@@ -116,10 +116,6 @@ class MainActivity : SimpleActivity() {
         }
 
         updateMenuColors()
-        val properPrimaryColor = getProperPrimaryColor()
-        val dialpadIcon = resources.getColoredDrawableWithColor(R.drawable.ic_dialpad_vector, getColor(R.color.escale_on_primary))
-        binding.mainDialpadButton.setImageDrawable(dialpadIcon)
-
         updateTextColors(binding.mainHolder)
         setupTabColors()
 

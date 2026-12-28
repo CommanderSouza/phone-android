@@ -17,14 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/contact_search_view"
-        android:alpha="0.8"
-        android:gravity="center_horizontal"
-        android:paddingStart="@dimen/activity_margin"
-        android:paddingTop="@dimen/activity_margin"
-        android:paddingEnd="@dimen/activity_margin"
         android:text="@string/no_contacts_found"
-        android:textSize="@dimen/bigger_text_size"
-        android:textStyle="italic"
         android:visibility="gone" />
 
     <org.fossify.commons.views.MyRecyclerView
@@ -33,6 +26,8 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/contacts_empty_placeholder"
         android:clipToPadding="false"
+        android:paddingStart="@dimen/medium_margin"
+        android:paddingEnd="@dimen/medium_icon_size"
         android:scrollbars="none"
         app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
 

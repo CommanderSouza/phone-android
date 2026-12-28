@@ -44,21 +44,25 @@
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/cab_show_call_details"
+        android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/show_call_details"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_copy_number"
+        android:icon="@drawable/ic_copy_vector"
         android:showAsAction="never"
         android:title="@string/copy_number_to_clipboard"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_remove_default_sim"
+        android:icon="@drawable/ic_sim_vector"
         android:showAsAction="never"
         android:title="@string/unset_default_sim"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_select_all"
+        android:icon="@drawable/ic_select_all_vector"
         android:showAsAction="never"
         android:title="@string/select_all"
         app:showAsAction="never" />

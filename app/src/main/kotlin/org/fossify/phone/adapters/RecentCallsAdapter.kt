@@ -3,7 +3,6 @@ package org.fossify.phone.adapters
 import android.annotation.SuppressLint
 import android.graphics.drawable.Drawable
 import android.provider.CallLog.Calls
-import android.text.SpannableString
 import android.text.TextUtils
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
@@ -11,6 +10,7 @@ import android.view.Gravity
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.SimpleItemAnimator
@@ -19,13 +19,14 @@ import com.google.i18n.phonenumbers.NumberParseException
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber
 import com.google.i18n.phonenumbers.geocoding.PhoneNumberOfflineGeocoder
-import org.fossify.commons.escale.getSimColor
 import org.fossify.commons.adapters.MyRecyclerViewListAdapter
 import org.fossify.commons.dialogs.ConfirmationDialog
+import org.fossify.commons.escale.EscaleTitles
+import org.fossify.commons.escale.getSimColor
 import org.fossify.commons.extensions.addBlockedNumber
-import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.adjustForContrast
 import org.fossify.commons.extensions.applyColorFilter
+import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.formatDateOrTime
@@ -35,11 +36,9 @@ import org.fossify.commons.extensions.formatTime
 import org.fossify.commons.extensions.getColoredDrawableWithColor
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getPopupMenuTheme
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.highlightTextPart
 import org.fossify.commons.extensions.launchSendSMSIntent
-import org.fossify.commons.extensions.setupViewBackground
 import org.fossify.commons.helpers.PERMISSION_WRITE_CALL_LOG
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -74,7 +73,7 @@ class RecentCallsAdapter(
     private val itemDelete: (List<RecentCall>) -> Unit = {},
     itemClick: (Any) -> Unit,
     val profileIconClick: ((Any) -> Unit)? = null
-) : MyRecyclerViewListAdapter<CallLogItem>(activity, recyclerView, RecentCallsDiffCallback(), itemClick) {
+) : MyRecyclerViewListAdapter<CallLogItem>(activity, recyclerView, RecentCallsDiffCallback(), itemClick), EscaleTitles {
 
     private lateinit var outgoingCallIcon: Drawable
     private lateinit var incomingCallIcon: Drawable
@@ -82,11 +81,13 @@ class RecentCallsAdapter(
     var fontSize: Float = activity.getTextSize()
     private val areMultipleSIMsAvailable = activity.areMultipleSIMsAvailable()
     private var missedCallColor = resources.getColor(R.color.color_missed_call)
-    private var secondaryTextColor = textColor.adjustAlpha(0.6f)
+    private val summaryTextColor = activity.getColor(R.color.escale_on_surface_variant)
     private var textToHighlight = ""
-    private var durationPadding = resources.getDimension(R.dimen.normal_margin).toInt()
     private var phoneNumberUtilInstance: PhoneNumberUtil = PhoneNumberUtil.getInstance()
     private var phoneNumberOfflineGeocoderInstance: PhoneNumberOfflineGeocoder = PhoneNumberOfflineGeocoder.getInstance()
+
+    /** In the dialog with the details of one call, or of several in a row. */
+    private val isDetails = refreshItemsListener == null
 
     init {
         initDrawables()
@@ -136,6 +137,9 @@ class RecentCallsAdapter(
             R.id.cab_view_details -> launchContactDetailsIntent(findContactByCall(getSelectedItems().first()))
         }
     }
+
+    /** The days, which split the calls into groups of cards. */
+    override fun isTitle(position: Int) = currentList.getOrNull(position) is CallLogItem.Date
 
     override fun getItemId(position: Int) = currentList[position].getItemId().toLong()
 
@@ -204,7 +208,6 @@ class RecentCallsAdapter(
     fun initDrawables() {
         val theme = activity.theme
         missedCallColor = resources.getColor(R.color.color_missed_call, theme)
-        secondaryTextColor = textColor.adjustAlpha(0.6f)
 
         val outgoingCallColor = resources.getColor(R.color.color_outgoing_call, theme)
         val incomingCallColor = resources.getColor(R.color.color_incoming_call, theme)
@@ -357,6 +360,7 @@ class RecentCallsAdapter(
 
         PopupMenu(contextTheme, view, Gravity.END).apply {
             inflate(R.menu.menu_recent_item_options)
+            setForceShowIcon(true)
             menu.apply {
                 val areMultipleSIMsAvailable = activity.areMultipleSIMsAvailable()
                 findItem(R.id.cab_call).isVisible = !areMultipleSIMsAvailable && !call.isUnknownNumber
@@ -451,84 +455,61 @@ class RecentCallsAdapter(
         selectedKeys.remove(callId)
     }
 
+    private fun callIcon(call: RecentCall) = when (call.type) {
+        Calls.OUTGOING_TYPE -> outgoingCallIcon
+        Calls.MISSED_TYPE -> incomingMissedCallIcon
+        else -> incomingCallIcon
+    }
+
     private inner class RecentCallViewHolder(val binding: ItemRecentCallBinding) : ViewHolder(binding.root) {
         fun bind(call: RecentCall) = bindView(
             item = call,
-            allowSingleClick = refreshItemsListener != null && !call.isUnknownNumber,
-            allowLongClick = refreshItemsListener != null && !call.isUnknownNumber
+            allowSingleClick = !isDetails && !call.isUnknownNumber,
+            allowLongClick = !isDetails && !call.isUnknownNumber
         ) { _, _ ->
             binding.apply {
-                root.setupViewBackground(activity)
-
                 val currentFontSize = fontSize
                 itemRecentsHolder.isSelected = selectedKeys.contains(call.id)
                 val matchingContact = findContactByCall(call)
                 val name = matchingContact?.getNameToDisplay() ?: call.name
                 val formatPhoneNumbers = activity.config.formatPhoneNumbers
-                var nameToShow = if (name == call.phoneNumber && formatPhoneNumbers) {
-                    SpannableString(name.formatPhoneNumber())
-                } else {
-                    SpannableString(name)
-                }
                 val shouldShowDuration = call.type != Calls.MISSED_TYPE && call.type != Calls.REJECTED_TYPE && call.duration > 0
 
-                if (refreshItemsListener == null) {
-                    // show specific number at "Show call details" dialog too
-                    val typePart = call.specificType
-                        .takeIf { it.isNotBlank() }?.let { " - $it" }.orEmpty()
-
-                    val numPart = call.specificNumber
-                        .takeIf { it.isNotBlank() }
-                        ?.let { if (formatPhoneNumbers) it.formatPhoneNumber() else it }
-                        ?.let { ", $it" }
-                        .orEmpty()
-
-                    nameToShow = SpannableString("$name$typePart$numPart")
-                } else if (call.specificType.isNotBlank()) {
-                    nameToShow = SpannableString("$name - ${call.specificType}")
+                var nameToShow = if (name == call.phoneNumber && formatPhoneNumbers) name.formatPhoneNumber() else name
+                if (call.specificType.isNotBlank()) {
+                    nameToShow += " - ${call.specificType}"
                 }
 
                 if (call.groupedCalls != null) {
-                    nameToShow = SpannableString("$nameToShow (${call.groupedCalls.size})")
-                }
-
-                if (textToHighlight.isNotEmpty() && nameToShow.contains(textToHighlight, true)) {
-                    nameToShow = SpannableString(nameToShow.toString().highlightTextPart(textToHighlight, properPrimaryColor))
+                    nameToShow += " (${call.groupedCalls.size})"
                 }
 
                 itemRecentsName.apply {
-                    text = nameToShow
+                    text = if (textToHighlight.isNotEmpty() && nameToShow.contains(textToHighlight, true)) {
+                        nameToShow.highlightTextPart(textToHighlight, properPrimaryColor)
+                    } else {
+                        nameToShow
+                    }
                     setTextColor(textColor)
                     setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize)
                     isSelected = true
                 }
 
                 itemRecentsDateTime.apply {
-                    text = if (refreshItemsListener == null) {
-                        call.startTS.formatDateOrTime(context, hideTimeOnOtherDays = false, showCurrentYear = false, hideTodaysDate = false)
-                    } else {
-                        call.startTS.formatTime(activity)
-                    }
-
-                    setTextColor(if (call.type == Calls.MISSED_TYPE) missedCallColor else secondaryTextColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * 0.8f)
+                    text = call.startTS.formatTime(activity)
+                    setTextColor(if (call.type == Calls.MISSED_TYPE) missedCallColor else summaryTextColor)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * SUMMARY_SCALE)
                 }
 
                 itemRecentsDateTimeDurationSeparator.apply {
-                    text = "•"
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * 0.8f)
-                    setTextColor(textColor)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * SUMMARY_SCALE)
                     beVisibleIf(shouldShowDuration)
                 }
 
                 itemRecentsDuration.apply {
                     text = context.formatSecondsToShortTimeString(call.duration)
-                    setTextColor(textColor)
                     beVisibleIf(shouldShowDuration)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * 0.8f)
-                    if (!showOverflowMenu) {
-                        itemRecentsDuration.setPadding(0, 0, durationPadding, 0)
-                    }
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * SUMMARY_SCALE)
                 }
 
                 itemRecentsLocation.apply {
@@ -549,8 +530,7 @@ class RecentCallsAdapter(
                     }
 
                     text = location
-                    setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * 0.8f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize * SUMMARY_SCALE)
                     beVisibleIf(
                         phoneNumber != null
                                 && phoneNumber.countryCodeSource != Phonenumber.PhoneNumber.CountryCodeSource.FROM_DEFAULT_COUNTRY
@@ -562,11 +542,12 @@ class RecentCallsAdapter(
                 itemRecentsSimId.beVisibleIf(areMultipleSIMsAvailable && call.simID != -1)
                 if (areMultipleSIMsAvailable && call.simID != -1) {
                     itemRecentsSimImage.applyColorFilter(activity.getSimColor(call.simID))
-                    itemRecentsSimId.setTextColor(resources.getColor(R.color.escale_surface, activity.theme))
                     itemRecentsSimId.text = call.simID.toString()
                 }
 
-                SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name)
+                if (!isDetails) {
+                    SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name)
+                }
 
                 itemRecentsImage.apply {
                     if (profileIconClick != null) {
@@ -586,32 +567,35 @@ class RecentCallsAdapter(
                     }
                 }
 
-                val drawable = when (call.type) {
-                    Calls.OUTGOING_TYPE -> outgoingCallIcon
-                    Calls.MISSED_TYPE -> incomingMissedCallIcon
-                    else -> incomingCallIcon
-                }
-
-                itemRecentsType.setImageDrawable(drawable)
+                itemRecentsType.setImageDrawable(callIcon(call))
 
                 overflowMenuIcon.beVisibleIf(showOverflowMenu)
-                overflowMenuIcon.drawable.apply {
-                    mutate()
-                    setTint(activity.getProperTextColor())
-                }
-
                 overflowMenuIcon.setOnClickListener {
                     showPopupMenu(overflowMenuAnchor, call)
                 }
+
+                if (isDetails) showDetails(call)
             }
+        }
+
+        /** All rows of the call details are of one person, whom their dialog names: the row tells when, and from which number. */
+        private fun showDetails(call: RecentCall) = binding.apply {
+            itemRecentsImage.scaleType = ImageView.ScaleType.CENTER
+            itemRecentsImage.setImageDrawable(callIcon(call))
+            itemRecentsType.beGone()
+            itemRecentsName.text = call.startTS.formatDateOrTime(activity, hideTimeOnOtherDays = false, showCurrentYear = false, hideTodaysDate = false)
+
+            val number = call.specificNumber.ifBlank { call.phoneNumber }
+            val shownNumber = if (activity.config.formatPhoneNumbers) number.formatPhoneNumber() else number
+            itemRecentsDateTime.text = listOf(call.specificType, shownNumber).filter { it.isNotBlank() }.joinToString(", ")
+            itemRecentsDateTime.setTextColor(summaryTextColor)
         }
     }
 
     private inner class RecentCallDateViewHolder(val binding: ItemRecentsDateBinding) : ViewHolder(binding.root) {
         fun bind(date: CallLogItem.Date) {
             binding.dateTextView.apply {
-                setTextColor(secondaryTextColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.76f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_SCALE)
 
                 val now = DateTime.now()
                 text = when (date.dayCode) {
@@ -630,6 +614,9 @@ class RecentCallsAdapter(
     companion object {
         private const val VIEW_TYPE_DATE = 0
         private const val VIEW_TYPE_CALL = 1
+
+        /** bodyMedium beside bodyLarge */
+        private const val SUMMARY_SCALE = 0.875f
     }
 }
 

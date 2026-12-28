@@ -9,7 +9,6 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.extensions.isVisible
-import org.fossify.commons.extensions.underlineText
 import org.fossify.commons.helpers.ContactsHelper
 import org.fossify.commons.helpers.MyContactsContentProvider
 import org.fossify.commons.helpers.PERMISSION_READ_CALL_LOG
@@ -56,18 +55,12 @@ class RecentsFragment(
         }
 
         binding.recentsPlaceholder.text = context.getString(placeholderResId)
-        binding.recentsPlaceholder2.apply {
-            underlineText()
-            setOnClickListener {
-                requestCallLogPermission()
-            }
+        binding.recentsPlaceholder2.setOnClickListener {
+            requestCallLogPermission()
         }
     }
 
     override fun setupColors(textColor: Int, primaryColor: Int, properPrimaryColor: Int) {
-        binding.recentsPlaceholder.setTextColor(textColor)
-        binding.recentsPlaceholder2.setTextColor(properPrimaryColor)
-
         recentsAdapter?.apply {
             updateTextColor(textColor)
             initDrawables()

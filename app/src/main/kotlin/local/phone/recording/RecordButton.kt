@@ -5,20 +5,18 @@ import android.app.Activity
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.view.isVisible
-import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.getFormattedDuration
-import org.fossify.commons.helpers.LOWER_ALPHA
 import org.fossify.phone.R
+import org.fossify.phone.views.CallButton
 
 /**
  * The record button of the call screen, and the line that says what is being recorded.
  *
  * @param mayChange Whether the button may appear and go now: not under the dialpad, and not once the call is over.
  */
-class RecordButton(private val activity: Activity, private val button: ImageView, private val label: TextView, private val mayChange: () -> Boolean) {
+class RecordButton(private val activity: Activity, private val button: CallButton, private val label: TextView, private val mayChange: () -> Boolean) {
     private val main = Handler(Looper.getMainLooper())
     private val changed: () -> Unit = ::update
     private val tick = Runnable(::update)
@@ -50,10 +48,8 @@ class RecordButton(private val activity: Activity, private val button: ImageView
         val busy = state != RecorderState.Idle
         button.isVisible = CallRecorder.isAvailable
         button.isEnabled = state != RecorderState.Stopping
-        button.alpha = if (button.isEnabled) 1f else LOWER_ALPHA
-        button.setImageResource(if (busy) R.drawable.sym_stop_circle else R.drawable.sym_radio_button_checked)
-        button.background.mutate().applyColorFilter(activity.getColor(if (busy) R.color.escale_error else R.color.escale_secondary_container))
-        button.applyColorFilter(activity.getColor(if (busy) R.color.escale_on_error else R.color.escale_on_secondary_container))
+        button.setIcon(if (busy) R.drawable.sym_stop_circle else R.drawable.sym_radio_button_checked)
+        if (busy) button.setColors(R.color.escale_error_container, R.color.escale_on_error_container) else button.setOn(false)
         button.contentDescription = activity.getString(if (busy) R.string.stop_recording else R.string.record_call)
         // While it records, the time would have a screen reader speak every second.
         button.stateDescription = if (state is RecorderState.Recording && !state.paused) activity.getString(R.string.call_recording) else text(state)

@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="dialpad_button_size">68dp</dimen>
-    <dimen name="incoming_call_arrow_size">50dp</dimen>
-    <dimen name="incoming_call_button_size">72dp</dimen>
-    <dimen name="incoming_call_end_size">56dp</dimen>
     <dimen name="call_notification_button_size">40dp</dimen>
-    <dimen name="caller_avatar_max_size">172dp</dimen>
-    <dimen name="end_call_button_margin">34dp</dimen>
-    <dimen name="call_control_max_height">240dp</dimen>
-    <dimen name="call_control_button_size">72dp</dimen>
     <dimen name="recyclerview_fab_padding">100dp</dimen>
+    <!-- 32 dp for the letters beside the list, less the 12 dp a card keeps from its edge -->
+    <dimen name="letters_gutter">20dp</dimen>
 
-    <dimen name="caller_name_text_size">34sp</dimen>
-    <dimen name="call_status_text_size">20sp</dimen>
+    <!-- The dialpad and the call page; larger on screens 640 dp high -->
+    <dimen name="dialpad_key_height">52dp</dimen>
+    <dimen name="dialpad_call_height">56dp</dimen>
+    <dimen name="caller_avatar_size">120dp</dimen>
+    <dimen name="call_control_height">60dp</dimen>
+    <dimen name="call_main_button_height">64dp</dimen>
+    <dimen name="call_bottom_margin">16dp</dimen>
+    <dimen name="incoming_call_button_size">72dp</dimen>
+    <dimen name="incoming_call_arrow_size">40dp</dimen>
+    <!-- How far an arrow moves while it fades -->
+    <dimen name="incoming_call_arrow_shift">16dp</dimen>
+
+    <dimen name="caller_name_text_size">28sp</dimen>
 
     <!-- keep these 2 values in dp to avoid scaling -->
     <dimen name="dialpad_text_size">28dp</dimen>

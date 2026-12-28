@@ -17,8 +17,8 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/medium_margin"
             android:hint="@string/filename_without_json"
-            android:paddingStart="@dimen/activity_margin"
-            android:paddingEnd="@dimen/activity_margin">
+            android:paddingStart="@dimen/big_margin"
+            android:paddingEnd="@dimen/big_margin">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/export_call_history_filename"

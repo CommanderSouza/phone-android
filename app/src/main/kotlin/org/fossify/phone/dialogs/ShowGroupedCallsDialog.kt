@@ -2,12 +2,14 @@ package org.fossify.phone.dialogs
 
 import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.activities.BaseSimpleActivity
+import org.fossify.commons.extensions.formatPhoneNumber
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.phone.activities.SimpleActivity
 import org.fossify.phone.adapters.RecentCallsAdapter
 import org.fossify.phone.databinding.DialogShowGroupedCallsBinding
+import org.fossify.phone.extensions.config
 import org.fossify.phone.models.RecentCall
 
 class ShowGroupedCallsDialog(val activity: BaseSimpleActivity, recentCalls: List<RecentCall>) {
@@ -30,7 +32,9 @@ class ShowGroupedCallsDialog(val activity: BaseSimpleActivity, recentCalls: List
 
         activity.getAlertDialogBuilder()
             .apply {
-                activity.setupDialogStuff(binding.root, this) { alertDialog ->
+                val call = recentCalls.first()
+                val name = if (call.name == call.phoneNumber && activity.config.formatPhoneNumbers) call.name.formatPhoneNumber() else call.name
+                activity.setupDialogStuff(binding.root, this, titleText = name) { alertDialog ->
                     dialog = alertDialog
                 }
             }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the handle of an incoming call slides on; its corners run along those of the buttons at its ends -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/escale_corner_large" />
+    <solid android:color="@color/escale_surface_bright" />
+</shape>

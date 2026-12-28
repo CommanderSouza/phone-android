@@ -14,7 +14,6 @@ import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getFontSizeText
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
@@ -116,18 +115,6 @@ class SettingsActivity : SimpleActivity() {
         setupCallsExport()
         setupCallsImport()
         updateTextColors(binding.settingsHolder)
-
-        binding.apply {
-            arrayOf(
-                settingsGeneralSettingsLabel,
-                settingsStartupLabel,
-                settingsCallsLabel,
-                settingsDialpadSectionLabel,
-                settingsMigrationSectionLabel
-            ).forEach {
-                it.setTextColor(getProperPrimaryColor())
-            }
-        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

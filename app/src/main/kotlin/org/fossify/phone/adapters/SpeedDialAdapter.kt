@@ -3,10 +3,13 @@ package org.fossify.phone.adapters
 import android.view.Menu
 import android.view.ViewGroup
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
+import org.fossify.commons.extensions.beVisibleIf
+import org.fossify.commons.extensions.formatPhoneNumber
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.phone.R
 import org.fossify.phone.activities.SimpleActivity
 import org.fossify.phone.databinding.ItemSpeedDialBinding
+import org.fossify.phone.extensions.config
 import org.fossify.phone.interfaces.RemoveSpeedDialListener
 import org.fossify.phone.models.SpeedDial
 
@@ -69,14 +72,13 @@ class SpeedDialAdapter(
 
     private fun setupView(binding: ItemSpeedDialBinding, speedDial: SpeedDial) {
         binding.apply {
-            var displayName = "${speedDial.id}. "
-            displayName += if (speedDial.isValid()) speedDial.getName(activity) else ""
-
-            speedDialLabel.apply {
-                text = displayName
-                isSelected = selectedKeys.contains(speedDial.hashCode())
-                setTextColor(textColor)
-            }
+            val isSet = speedDial.isValid()
+            speedDialHolder.isSelected = selectedKeys.contains(speedDial.hashCode())
+            speedDialKey.text = speedDial.id.toString()
+            speedDialLabel.text = if (isSet) speedDial.getName(activity) else activity.getString(R.string.choose_contact)
+            speedDialLabel.setTextColor(activity.getColor(if (isSet) R.color.escale_on_surface else R.color.escale_on_surface_variant))
+            speedDialNumber.beVisibleIf(isSet)
+            speedDialNumber.text = if (activity.config.formatPhoneNumbers) speedDial.number.formatPhoneNumber() else speedDial.number
         }
     }
 }

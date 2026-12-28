@@ -12,14 +12,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
-            android:alpha="0.8"
             android:gravity="center"
             android:paddingStart="@dimen/activity_margin"
             android:paddingTop="@dimen/activity_margin"
             android:paddingEnd="@dimen/activity_margin"
             android:text="@string/no_contacts_found"
             android:textSize="@dimen/bigger_text_size"
-            android:textStyle="italic"
             android:visibility="gone" />
 
         <org.fossify.commons.views.MyTextView
@@ -41,8 +39,11 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:layoutAnimation="@anim/layout_animation"
+            android:paddingTop="@dimen/small_margin"
+            android:paddingEnd="@dimen/letters_gutter"
             android:paddingBottom="@dimen/recyclerview_fab_padding"
             android:scrollbars="none"
+            app:escaleCards="true"
             app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
 
         <com.reddit.indicatorfastscroll.FastScrollerView

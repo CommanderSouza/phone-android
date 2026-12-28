@@ -4,6 +4,10 @@ import android.annotation.SuppressLint
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
@@ -18,16 +22,16 @@ import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.postDelayed
 import androidx.core.view.children
-import androidx.core.view.setPadding
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import local.phone.recording.RecordButton
+import org.fossify.commons.escale.EscaleCards
 import org.fossify.commons.escale.avatarColors
 import org.fossify.commons.escale.getSimColor
 import org.fossify.commons.extensions.*
@@ -40,6 +44,7 @@ import org.fossify.phone.extensions.*
 import org.fossify.phone.helpers.*
 import org.fossify.phone.models.AudioRoute
 import org.fossify.phone.models.CallContact
+import org.fossify.phone.views.CallButton
 import kotlin.math.max
 import kotlin.math.min
 
@@ -140,9 +145,17 @@ class CallActivity : SimpleActivity() {
     private fun initButtons() = binding.apply {
         if (config.disableSwipeToAnswer) {
             callDraggable.beGone()
-            callDraggableBackground.beGone()
+            // Its place stays: the buttons stand on it.
+            callDraggableBackground.beInvisible()
             callLeftArrow.beGone()
             callRightArrow.beGone()
+            arrayOf(callDecline, callAccept).forEach { button ->
+                button.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                    width = ConstraintLayout.LayoutParams.MATCH_CONSTRAINT
+                    marginStart = if (button == callAccept) marginStart else 0
+                    marginEnd = if (button == callDecline) marginEnd else 0
+                }
+            }
 
             callDecline.setOnClickListener {
                 endCall()
@@ -210,25 +223,7 @@ class CallActivity : SimpleActivity() {
             dialpad8Holder.setOnClickListener { dialpadPressed('8') }
             dialpad9Holder.setOnClickListener { dialpadPressed('9') }
 
-            arrayOf(
-                dialpad0Holder,
-                dialpad1Holder,
-                dialpad2Holder,
-                dialpad3Holder,
-                dialpad4Holder,
-                dialpad5Holder,
-                dialpad6Holder,
-                dialpad7Holder,
-                dialpad8Holder,
-                dialpad9Holder,
-                dialpadPlusHolder,
-                dialpadAsteriskHolder,
-                dialpadHashtagHolder
-            ).forEach {
-                it.background = ResourcesCompat.getDrawable(resources, R.drawable.pill_background, theme)
-                it.background?.alpha = LOWER_ALPHA_INT
-            }
-
+            drawKeys()
             dialpad0Holder.setOnLongClickListener { dialpadPressed('+'); true }
             dialpadAsteriskHolder.setOnClickListener { dialpadPressed('*') }
             dialpadHashtagHolder.setOnClickListener { dialpadPressed('#') }
@@ -236,30 +231,20 @@ class CallActivity : SimpleActivity() {
             dialpadClearChar.setOnLongClickListener { clearInput() }
         }
 
-        dialpadWrapper.setBackgroundColor(getColor(R.color.escale_surface_container))
-
-        arrayOf(dialpadClose, callSimImage, dialpadClearChar).forEach {
-            it.applyColorFilter(getProperTextColor())
-        }
-
-        arrayOf(
-            callToggleMicrophone, callToggleSpeaker, callDialpad,
-            callToggleHold, callAdd, callSwap, callMerge, callManage
-        ).forEach { toggleButtonColor(it, enabled = false) }
+        EscaleCards.group(onHoldStatusHolder)
 
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
             callToggleHold, callAdd, callSwap, callMerge, callManage, callRecord
-        ).forEach { imageView ->
-            imageView.setOnLongClickListener {
-                if (!imageView.contentDescription.isNullOrEmpty()) {
-                    toast(imageView.contentDescription.toString())
+        ).forEach { button ->
+            button.setOnLongClickListener {
+                if (!button.contentDescription.isNullOrEmpty()) {
+                    toast(button.contentDescription.toString())
                 }
                 true
             }
         }
 
-        callSimId.setTextColor(getColor(R.color.escale_surface))
         dialpadInput.disableKeyboard()
 
         dialpadWrapper.onGlobalLayout {
@@ -302,39 +287,24 @@ class CallActivity : SimpleActivity() {
             initialLeftArrowScaleY = callLeftArrow.scaleY
             initialRightArrowScaleX = callRightArrow.scaleX
             initialRightArrowScaleY = callRightArrow.scaleY
-            leftArrowTranslation = if (isRtl) {
-                callAccept.x
-            } else {
-                -callDecline.x
-            }
-
-            rightArrowTranslation = if (isRtl) {
-                -callAccept.x
-            } else {
-                callDecline.x
-            }
+            val shift = resources.getDimension(R.dimen.incoming_call_arrow_shift)
+            leftArrowTranslation = if (isRtl) shift else -shift
+            rightArrowTranslation = -leftArrowTranslation
 
             if (isRtl) {
                 callLeftArrow.setImageResource(R.drawable.ic_chevron_right_vector)
                 callRightArrow.setImageResource(R.drawable.ic_chevron_left_vector)
             }
 
-            callLeftArrow.applyColorFilter(getColor(R.color.escale_error))
-            callRightArrow.applyColorFilter(getColor(R.color.escale_primary))
-
             startArrowAnimation(callLeftArrow, initialLeftArrowX, initialLeftArrowScaleX, initialLeftArrowScaleY, leftArrowTranslation)
             startArrowAnimation(callRightArrow, initialRightArrowX, initialRightArrowScaleX, initialRightArrowScaleY, rightArrowTranslation)
         }
-
-        callDraggable.drawable.mutate().setTint(getProperTextColor())
-        callDraggableBackground.drawable.mutate().setTint(getProperTextColor())
 
         var lock = false
         callDraggable.setOnTouchListener { _, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     dragDownX = event.x
-                    callDraggableBackground.animate().alpha(0f)
                     stopAnimation = true
                     callLeftArrow.animate().alpha(0f)
                     callRightArrow.animate().alpha(0f)
@@ -343,11 +313,8 @@ class CallActivity : SimpleActivity() {
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     dragDownX = 0f
-                    callDraggable.animate().x(initialDraggableX).withEndAction {
-                        callDraggableBackground.animate().alpha(0.2f)
-                    }
-                    callDraggable.setImageDrawable(getDrawable(R.drawable.ic_phone_down_vector))
-                    callDraggable.drawable.mutate().setTint(getProperTextColor())
+                    callDraggable.animate().x(initialDraggableX)
+                    setHandle(R.drawable.ic_phone_vector, R.color.escale_secondary_container, R.color.escale_on_secondary_container)
                     callLeftArrow.animate().alpha(1f)
                     callRightArrow.animate().alpha(1f)
                     stopAnimation = false
@@ -384,28 +351,29 @@ class CallActivity : SimpleActivity() {
 
                         callDraggable.x > initialDraggableX -> {
                             lock = false
-                            val drawableRes = if (isRtl) {
-                                R.drawable.ic_phone_down_error
-                            } else {
-                                R.drawable.ic_phone_primary
-                            }
-                            callDraggable.setImageDrawable(getDrawable(drawableRes))
+                            if (isRtl) showDeclining() else showAccepting()
                         }
 
                         callDraggable.x <= initialDraggableX -> {
                             lock = false
-                            val drawableRes = if (isRtl) {
-                                R.drawable.ic_phone_primary
-                            } else {
-                                R.drawable.ic_phone_down_error
-                            }
-                            callDraggable.setImageDrawable(getDrawable(drawableRes))
+                            if (isRtl) showAccepting() else showDeclining()
                         }
                     }
                 }
             }
             true
         }
+    }
+
+    private fun showAccepting() = setHandle(R.drawable.ic_phone_vector, R.color.call_accept, R.color.call_on_button)
+
+    private fun showDeclining() = setHandle(R.drawable.ic_phone_down_vector, R.color.call_end, R.color.call_on_button)
+
+    /** The handle takes the look of the button it is dragged to. */
+    private fun setHandle(icon: Int, background: Int, content: Int) = binding.callDraggable.apply {
+        setImageResource(icon)
+        backgroundTintList = ColorStateList.valueOf(getColor(background))
+        imageTintList = ColorStateList.valueOf(getColor(content))
     }
 
     private fun startArrowAnimation(arrow: ImageView, initialX: Float, initialScaleX: Float, initialScaleY: Float, translation: Float) {
@@ -483,12 +451,12 @@ class CallActivity : SimpleActivity() {
                 }
                 // show speaker icon when a headset is connected, a headset icon maybe confusing to some
                 if (route == AudioRoute.WIRED_HEADSET) {
-                    setImageResource(R.drawable.ic_volume_down_vector)
+                    setIcon(R.drawable.ic_volume_down_vector)
                 } else {
-                    setImageResource(route.iconRes)
+                    setIcon(route.iconRes)
                 }
             }
-            toggleButtonColor(binding.callToggleSpeaker, enabled = route != AudioRoute.EARPIECE && route != AudioRoute.WIRED_HEADSET)
+            binding.callToggleSpeaker.setOn(route != AudioRoute.EARPIECE && route != AudioRoute.WIRED_HEADSET)
             createOrUpdateAudioRouteChooser(supportedAudioRoutes, create = false)
 
             if (isSpeakerOn) {
@@ -507,7 +475,7 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun updateMicrophoneButton() {
-        toggleButtonColor(binding.callToggleMicrophone, isMicrophoneOff)
+        binding.callToggleMicrophone.setOn(isMicrophoneOff)
         binding.callToggleMicrophone.contentDescription = getString(if (isMicrophoneOff) R.string.turn_microphone_on else R.string.turn_microphone_off)
     }
 
@@ -517,7 +485,7 @@ class CallActivity : SimpleActivity() {
 
     private fun findVisibleViewsUnderDialpad(): Sequence<Pair<View, Float>> {
         return binding.ongoingCallHolder.children
-            .filter { it is ImageView && it.isVisible() }
+            .filter { it is CallButton && it.isVisible() }
             .map { view -> Pair(view, view.alpha) }
     }
 
@@ -570,7 +538,7 @@ class CallActivity : SimpleActivity() {
 
     private fun toggleHold() {
         val isOnHold = CallManager.toggleHold()
-        toggleButtonColor(binding.callToggleHold, isOnHold)
+        binding.callToggleHold.setOn(isOnHold)
         binding.callToggleHold.contentDescription = getString(if (isOnHold) R.string.resume_call else R.string.hold_call)
         binding.holdStatusLabel.beInvisibleIf(!isOnHold)
     }
@@ -595,12 +563,12 @@ class CallActivity : SimpleActivity() {
 
             callerAvatar.apply {
                 if (avatarUri.isNullOrEmpty()) {
-                    val colors = avatarColors(name.ifEmpty { number })
-                    setBackgroundResource(R.drawable.circle_background)
-                    setImageResource(R.drawable.ic_person_vector)
-                    setPadding(resources.getDimensionPixelSize(R.dimen.activity_margin))
-                    applyColorFilter(colors.content)
-                    background.applyColorFilter(colors.background)
+                    if (name.firstOrNull()?.isLetter() == true) {
+                        val size = resources.getDimensionPixelSize(R.dimen.caller_avatar_size)
+                        setImageBitmap(SimpleContactsHelper(context).getContactLetterIcon(name, size))
+                    } else {
+                        setImageDrawable(getPersonIcon(name.ifEmpty { number }))
+                    }
                 } else {
                     if (!isFinishing && !isDestroyed) {
                         Glide.with(this)
@@ -610,6 +578,22 @@ class CallActivity : SimpleActivity() {
                     }
                 }
             }
+        }
+    }
+
+    /** For who has no name to take a letter from. */
+    private fun getPersonIcon(caller: String): Drawable {
+        val colors = avatarColors(caller)
+        val circle = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(colors.background)
+        }
+        val person = AppCompatResources.getDrawable(this, R.drawable.ic_person_vector)!!.mutate()
+        person.setTint(colors.content)
+        return LayerDrawable(arrayOf(circle, person)).apply {
+            val size = resources.getDimensionPixelSize(R.dimen.caller_avatar_size)
+            setLayerSize(0, size, size)
+            setLayerInset(1, size / 4, size / 4, size / 4, size / 4)
         }
     }
 
@@ -641,9 +625,7 @@ class CallActivity : SimpleActivity() {
                             else -> R.drawable.ic_phone_vector
                         }
 
-                        binding.callAccept.setImageDrawable(
-                            resources.getColoredDrawableWithColor(acceptDrawableId, getColor(R.color.escale_on_primary))
-                        )
+                        binding.callAccept.setImageResource(acceptDrawableId)
                     }
                 }
             }
@@ -673,12 +655,8 @@ class CallActivity : SimpleActivity() {
             }
 
             callManage.beVisibleIf(!isCallEnded && call.hasCapability(Call.Details.CAPABILITY_MANAGE_CONFERENCE))
-            // With the record button there is a seventh one, in a third row.
-            ongoingCallHolder.updateLayoutParams<ConstraintLayout.LayoutParams> {
-                matchConstraintMaxHeight = resources.getDimensionPixelSize(if (callManage.isVisible()) R.dimen.call_control_max_height_manage else R.dimen.call_control_max_height)
-            }
-            setActionButtonEnabled(callSwap, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
-            setActionButtonEnabled(callMerge, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
+            callSwap.isEnabled = !isCallEnded && state == Call.STATE_ACTIVE
+            callMerge.isEnabled = !isCallEnded && state == Call.STATE_ACTIVE
         }
     }
 
@@ -690,8 +668,8 @@ class CallActivity : SimpleActivity() {
             val state = phoneState.call.getStateCompat()
             val isSingleCallActionsEnabled = !isCallEnded && (state == Call.STATE_ACTIVE || state == Call.STATE_DISCONNECTED
                 || state == Call.STATE_DISCONNECTING || state == Call.STATE_HOLDING)
-            setActionButtonEnabled(binding.callToggleHold, isSingleCallActionsEnabled)
-            setActionButtonEnabled(binding.callAdd, isSingleCallActionsEnabled)
+            binding.callToggleHold.isEnabled = isSingleCallActionsEnabled
+            binding.callAdd.isEnabled = isSingleCallActionsEnabled
         } else if (phoneState is TwoCalls) {
             updateCallState(phoneState.active)
             updateCallOnHoldState(phoneState.onHold)
@@ -743,6 +721,9 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun callRinging() {
+        // They stand in the same place, and a call that was ongoing may have left its buttons there.
+        binding.ongoingCallHolder.beGone()
+        binding.callEnd.beGone()
         binding.incomingCallHolder.beVisible()
     }
 
@@ -876,23 +857,11 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun disableAllActionButtons() {
-        (binding.ongoingCallHolder.children + binding.callEnd)
-            .filter { it is ImageView && it.isVisible() }
-            .forEach { view ->
-                setActionButtonEnabled(button = view as ImageView, enabled = false)
-            }
-    }
-
-    private fun setActionButtonEnabled(button: ImageView, enabled: Boolean) {
-        button.apply {
-            isEnabled = enabled
-            alpha = if (enabled) 1.0f else LOWER_ALPHA
-        }
-    }
-
-    private fun toggleButtonColor(view: ImageView, enabled: Boolean) {
-        view.background.mutate().applyColorFilter(getColor(if (enabled) R.color.escale_primary else R.color.escale_secondary_container))
-        view.applyColorFilter(getColor(if (enabled) R.color.escale_on_primary else R.color.escale_on_secondary_container))
+        binding.ongoingCallHolder.children
+            .filter { it is CallButton && it.isVisible() }
+            .forEach { it.isEnabled = false }
+        binding.callEnd.isEnabled = false
+        binding.callEnd.alpha = LOWER_ALPHA
     }
 
     private fun clearChar(view: View) {

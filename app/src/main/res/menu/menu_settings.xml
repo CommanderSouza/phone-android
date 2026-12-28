@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/calling_accounts"
+        android:icon="@drawable/ic_sim_vector"
         android:title="@string/calling_accounts"
         app:showAsAction="never" />
 </menu>

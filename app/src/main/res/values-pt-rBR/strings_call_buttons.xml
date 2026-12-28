@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under the symbols of the call page: one short word each -->
+    <string name="call_button_mute">Mudo</string>
+    <string name="call_button_hold">Espera</string>
+    <string name="call_button_swap">Trocar</string>
+    <string name="call_button_merge">Juntar</string>
+    <string name="call_button_record">Gravar</string>
+</resources>

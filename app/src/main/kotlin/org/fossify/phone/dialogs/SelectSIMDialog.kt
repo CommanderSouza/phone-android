@@ -26,10 +26,6 @@ class SelectSIMDialog(
     private val binding by activity.viewBinding(DialogSelectSimBinding::inflate)
 
     init {
-        binding.selectSimRememberHolder.setOnClickListener {
-            binding.selectSimRemember.toggle()
-        }
-
         activity.getAvailableSIMCardLabels().forEachIndexed { index, SIMAccount ->
             val radioButton = (activity.layoutInflater.inflate(R.layout.radio_button, null) as RadioButton).apply {
                 text = "${index + 1} - ${SIMAccount.label}"
@@ -41,7 +37,7 @@ class SelectSIMDialog(
 
         activity.getAlertDialogBuilder()
             .apply {
-                activity.setupDialogStuff(binding.root, this) { alertDialog ->
+                activity.setupDialogStuff(binding.root, this, R.string.select_sim) { alertDialog ->
                     dialog = alertDialog
                 }
             }

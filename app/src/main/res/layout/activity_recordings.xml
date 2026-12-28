@@ -31,14 +31,15 @@
             android:layout_height="0dp"
             android:layout_weight="1">
 
-            <androidx.recyclerview.widget.RecyclerView
+            <org.fossify.commons.views.MyRecyclerView
                 android:id="@+id/recordings_list"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingHorizontal="12dp"
                 android:paddingVertical="8dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:scrollbars="none"
+                app:escaleCards="true"
+                app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
                 tools:listitem="@layout/item_recording" />
 
             <TextView

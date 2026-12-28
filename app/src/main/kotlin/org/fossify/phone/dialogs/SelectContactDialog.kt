@@ -21,7 +21,7 @@ class SelectContactDialog(val activity: SimpleActivity, val contacts: List<Conta
 
     init {
         binding.apply {
-            letterFastscroller.textColor = activity.getProperTextColor().getColorStateList()
+            letterFastscroller.textColor = activity.getColor(R.color.escale_on_surface_variant).getColorStateList()
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
             letterFastscrollerThumb.textColor = activity.getColor(R.color.escale_on_primary)
             letterFastscrollerThumb.thumbColor = activity.getProperPrimaryColor().getColorStateList()
@@ -71,6 +71,8 @@ class SelectContactDialog(val activity: SimpleActivity, val contacts: List<Conta
         updateColors()
         setBackgroundColor(Color.TRANSPARENT)
         binding.searchBarContainer.setBackgroundColor(Color.TRANSPARENT)
+        // A dialog is as grey as the field is on a screen.
+        binding.toolbarContainer.background?.applyColorFilter(context.getColor(R.color.escale_surface_container_highest))
     }
 
     private fun MySearchMenu.setSearchViewListeners() {
