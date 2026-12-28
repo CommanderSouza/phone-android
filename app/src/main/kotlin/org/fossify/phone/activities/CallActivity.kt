@@ -607,7 +607,7 @@ class CallActivity : SimpleActivity() {
         try {
             val simLabels = getAvailableSIMCardLabels()
             if (simLabels.size > 1) {
-                simLabels.forEachIndexed { index, sim ->
+                simLabels.forEach { sim ->
                     if (sim.handle == CallManager.getPrimaryCall()?.details?.accountHandle) {
                         binding.apply {
                             callSimId.text = sim.id.toString()
@@ -615,14 +615,6 @@ class CallActivity : SimpleActivity() {
                             callSimImage.beVisible()
                             callSimImage.applyColorFilter(getSimColor(sim.id))
                         }
-
-                        val acceptDrawableId = when (index) {
-                            0 -> R.drawable.ic_phone_one_vector
-                            1 -> R.drawable.ic_phone_two_vector
-                            else -> R.drawable.ic_phone_vector
-                        }
-
-                        binding.callAccept.setImageResource(acceptDrawableId)
                     }
                 }
             }

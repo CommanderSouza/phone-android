@@ -36,7 +36,7 @@ class ManageSpeedDialActivity : SimpleActivity(), RemoveSpeedDialListener {
 
         }
 
-        speedDialValues = config.getSpeedDialValues()
+        speedDialValues = config.getSpeedDialValues().apply { sortBy { it.id } }
         updateAdapter()
 
         ContactsHelper(this).getContacts(showOnlyContactsWithNumbers = true) { contacts ->
