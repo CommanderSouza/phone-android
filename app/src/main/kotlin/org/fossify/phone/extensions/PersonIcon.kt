@@ -8,6 +8,9 @@ import androidx.appcompat.content.res.AppCompatResources
 import org.fossify.commons.escale.avatarColors
 import org.fossify.phone.R
 
+/** The person stands in the middle half of the circle. */
+private const val INSET_PARTS = 4
+
 /** For a [caller] with no name to take a letter from, which is a number or [unknown]; null for one with a name. */
 fun Context.getPersonIcon(caller: String, unknown: Boolean, size: Int = resources.getDimensionPixelSize(R.dimen.list_icon_size_medium)): Drawable? {
     if (!unknown && caller.firstOrNull()?.isLetter() == true) return null
@@ -20,6 +23,7 @@ fun Context.getPersonIcon(caller: String, unknown: Boolean, size: Int = resource
     person.setTint(colors.content)
     return LayerDrawable(arrayOf(circle, person)).apply {
         setLayerSize(0, size, size)
-        setLayerInset(1, size / 4, size / 4, size / 4, size / 4)
+        val inset = size / INSET_PARTS
+        setLayerInset(1, inset, inset, inset, inset)
     }
 }

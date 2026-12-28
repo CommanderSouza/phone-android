@@ -4,5 +4,4 @@
     android:id="@+id/date_text_view"
     style="@style/EscaleSectionTitle"
     android:accessibilityHeading="true"
-    tools:targetApi="p"
     tools:text="4 July, 2030" />
