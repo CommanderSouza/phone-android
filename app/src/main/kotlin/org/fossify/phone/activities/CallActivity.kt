@@ -5,9 +5,6 @@ import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.drawable.Drawable
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.LayerDrawable
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
@@ -22,8 +19,8 @@ import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.os.postDelayed
 import androidx.core.view.children
 import androidx.core.view.updateLayoutParams
@@ -32,7 +29,6 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import local.phone.recording.RecordButton
 import org.fossify.commons.escale.EscaleCards
-import org.fossify.commons.escale.avatarColors
 import org.fossify.commons.escale.getSimColor
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
@@ -70,6 +66,7 @@ class CallActivity : SimpleActivity() {
     private var dragDownX = 0f
     private var stopAnimation = false
     private var viewsUnderDialpad = arrayListOf<Pair<View, Float>>()
+    private val cutInfo = arrayListOf<View>()
     private var dialpadHeight = 0f
 
     private var audioRouteChooserDialog: DynamicBottomSheetChooserDialog? = null
@@ -232,6 +229,10 @@ class CallActivity : SimpleActivity() {
         }
 
         EscaleCards.group(onHoldStatusHolder)
+        // On a small screen the buttons may leave no place for a picture.
+        callerAvatar.addOnLayoutChangeListener { view, _, top, _, bottom, _, _, _, _ ->
+            view.alpha = if (bottom - top < resources.getDimensionPixelSize(R.dimen.caller_avatar_min_size)) 0f else 1f
+        }
 
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
@@ -504,19 +505,30 @@ class CallActivity : SimpleActivity() {
                 .alpha(1f)
                 .translationY(0f)
                 .start()
+
+            onGlobalLayout { hideCutInfo() }
         }
 
         viewsUnderDialpad.clear()
         viewsUnderDialpad.addAll(findVisibleViewsUnderDialpad())
         viewsUnderDialpad.forEach { (view, _) ->
             view.run {
-                animate().scaleX(0f).alpha(0f).withEndAction { beGone() }.duration = 250L
-                animate().scaleY(0f).alpha(0f).withEndAction { beGone() }.duration = 250L
+                animate().scaleX(0f).alpha(0f).withEndAction { beInvisible() }.duration = 250L
+                animate().scaleY(0f).alpha(0f).withEndAction { beInvisible() }.duration = 250L
             }
         }
     }
 
+    /** What the dialpad would cut through, on a small screen, is hidden whole. */
+    private fun hideCutInfo() = binding.apply {
+        val top = dialpadWrapper.top
+        cutInfo += listOf(callerAvatar, callerNameLabel, callerNumber, callStatusLabel).filter { it.isVisible() && it.top < top && it.bottom > top }
+        cutInfo.forEach { it.beInvisible() }
+    }
+
     private fun hideDialpad() {
+        cutInfo.filter { it.isInvisible() }.forEach { it.beVisible() }
+        cutInfo.clear()
         binding.dialpadWrapper.animate()
             .withEndAction {
                 binding.dialpadWrapper.beGone()
@@ -563,12 +575,13 @@ class CallActivity : SimpleActivity() {
 
             callerAvatar.apply {
                 if (avatarUri.isNullOrEmpty()) {
-                    if (name.firstOrNull()?.isLetter() == true) {
-                        val size = resources.getDimensionPixelSize(R.dimen.caller_avatar_size)
-                        setImageBitmap(SimpleContactsHelper(context).getContactLetterIcon(name, size))
-                    } else {
-                        setImageDrawable(getPersonIcon(name.ifEmpty { number }))
+                    val size = resources.getDimensionPixelSize(R.dimen.caller_avatar_size)
+                    val helper = SimpleContactsHelper(context)
+                    val icon = when {
+                        CallManager.getPrimaryCall().isConference() -> helper.getColoredGroupIcon(name)
+                        else -> getPersonIcon(name, name.isEmpty(), size) ?: helper.getContactLetterIcon(name, size).toDrawable(resources)
                     }
+                    setImageDrawable(icon)
                 } else {
                     if (!isFinishing && !isDestroyed) {
                         Glide.with(this)
@@ -578,22 +591,6 @@ class CallActivity : SimpleActivity() {
                     }
                 }
             }
-        }
-    }
-
-    /** For who has no name to take a letter from. */
-    private fun getPersonIcon(caller: String): Drawable {
-        val colors = avatarColors(caller)
-        val circle = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(colors.background)
-        }
-        val person = AppCompatResources.getDrawable(this, R.drawable.ic_person_vector)!!.mutate()
-        person.setTint(colors.content)
-        return LayerDrawable(arrayOf(circle, person)).apply {
-            val size = resources.getDimensionPixelSize(R.dimen.caller_avatar_size)
-            setLayerSize(0, size, size)
-            setLayerInset(1, size / 4, size / 4, size / 4, size / 4)
         }
     }
 

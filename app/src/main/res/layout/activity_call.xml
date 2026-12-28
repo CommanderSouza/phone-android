@@ -130,7 +130,7 @@
         android:layout_height="24dp"
         android:layout_marginEnd="@dimen/small_margin"
         android:contentDescription="@null"
-        android:src="@drawable/ic_sim_vector"
+        android:src="@drawable/ic_sim_filled"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/call_status_label"
         app:layout_constraintEnd_toStartOf="@+id/call_status_label"
@@ -375,7 +375,7 @@
             app:layout_constraintEnd_toStartOf="@+id/call_draggable"
             app:layout_constraintStart_toEndOf="@+id/call_decline"
             app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:tint="@color/call_end" />
+            app:tint="@color/escale_error" />
 
         <ImageView
             android:id="@+id/call_right_arrow"
@@ -388,7 +388,7 @@
             app:layout_constraintEnd_toStartOf="@+id/call_accept"
             app:layout_constraintStart_toEndOf="@+id/call_draggable"
             app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:tint="@color/call_accept" />
+            app:tint="@color/call_accept_arrow" />
 
         <ImageView
             android:id="@+id/call_draggable"

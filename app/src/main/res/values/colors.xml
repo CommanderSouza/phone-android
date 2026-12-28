@@ -6,6 +6,7 @@
     <color name="call_accept">#2E7D32</color>
     <color name="call_end">#D32F2F</color>
     <color name="call_on_button">#FFFFFF</color>
+    <color name="call_accept_arrow">@color/call_accept</color>
 
     <color name="color_missed_call">@color/escale_error</color>
     <color name="color_outgoing_call">@color/escale_primary</color>

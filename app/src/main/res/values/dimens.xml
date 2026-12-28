@@ -9,6 +9,7 @@
     <dimen name="dialpad_key_height">52dp</dimen>
     <dimen name="dialpad_call_height">56dp</dimen>
     <dimen name="caller_avatar_size">120dp</dimen>
+    <dimen name="caller_avatar_min_size">48dp</dimen>
     <dimen name="call_control_height">60dp</dimen>
     <dimen name="call_main_button_height">64dp</dimen>
     <dimen name="call_bottom_margin">16dp</dimen>
