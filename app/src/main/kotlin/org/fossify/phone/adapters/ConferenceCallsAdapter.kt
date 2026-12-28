@@ -12,6 +12,7 @@ import org.fossify.commons.views.MyRecyclerView
 import org.fossify.phone.R
 import org.fossify.phone.activities.SimpleActivity
 import org.fossify.phone.databinding.ItemConferenceCallBinding
+import org.fossify.phone.extensions.getPersonIcon
 import org.fossify.phone.extensions.hasCapability
 import org.fossify.phone.helpers.getCallContact
 
@@ -54,7 +55,8 @@ class ConferenceCallsAdapter(
                         SimpleContactsHelper(activity).loadContactImage(
                             callContact.photoUri,
                             itemConferenceCallImage,
-                            itemConferenceCallName.text.toString()
+                            callContact.name,
+                            activity.getPersonIcon(callContact.name, callContact.name.isEmpty())
                         )
                     }
                 }

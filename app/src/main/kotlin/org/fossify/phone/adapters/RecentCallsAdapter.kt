@@ -12,6 +12,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.MenuItemCompat
+import androidx.core.view.forEach
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.bumptech.glide.Glide
@@ -38,6 +40,7 @@ import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getPopupMenuTheme
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.highlightTextPart
+import org.fossify.commons.extensions.isVisible
 import org.fossify.commons.extensions.launchSendSMSIntent
 import org.fossify.commons.helpers.PERMISSION_WRITE_CALL_LOG
 import org.fossify.commons.helpers.SimpleContactsHelper
@@ -55,6 +58,7 @@ import org.fossify.phone.extensions.areMultipleSIMsAvailable
 import org.fossify.phone.extensions.callContactWithSimWithConfirmationCheck
 import org.fossify.phone.extensions.config
 import org.fossify.phone.extensions.getDayCode
+import org.fossify.phone.extensions.getPersonIcon
 import org.fossify.phone.extensions.startAddContactIntent
 import org.fossify.phone.extensions.startCallWithConfirmationCheck
 import org.fossify.phone.extensions.startContactDetailsIntent
@@ -361,6 +365,7 @@ class RecentCallsAdapter(
         PopupMenu(contextTheme, view, Gravity.END).apply {
             inflate(R.menu.menu_recent_item_options)
             setForceShowIcon(true)
+            menu.forEach { MenuItemCompat.setIconTintList(it, activity.getColorStateList(R.color.escale_on_surface_variant)) }
             menu.apply {
                 val areMultipleSIMsAvailable = activity.areMultipleSIMsAvailable()
                 findItem(R.id.cab_call).isVisible = !areMultipleSIMsAvailable && !call.isUnknownNumber
@@ -546,7 +551,7 @@ class RecentCallsAdapter(
                 }
 
                 if (!isDetails) {
-                    SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name)
+                    SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name, activity.getPersonIcon(call.name, call.isUnknownNumber))
                 }
 
                 itemRecentsImage.apply {
@@ -587,7 +592,13 @@ class RecentCallsAdapter(
 
             val number = call.specificNumber.ifBlank { call.phoneNumber }
             val shownNumber = if (activity.config.formatPhoneNumbers) number.formatPhoneNumber() else number
-            itemRecentsDateTime.text = listOf(call.specificType, shownNumber).filter { it.isNotBlank() }.joinToString(", ")
+            val duration = itemRecentsDuration.text.takeIf { itemRecentsDuration.isVisible() }
+            arrayOf(itemRecentsDateTimeDurationSeparator, itemRecentsDuration, itemRecentsLocation).forEach { it.beGone() }
+            itemRecentsDateTime.text = listOf(call.specificType, shownNumber, duration, itemRecentsLocation.text)
+                .filter { !it.isNullOrBlank() }
+                // Broken between its parts only
+                .joinToString(" • ") { it.toString().replace(' ', '\u00A0') }
+            itemRecentsDateTime.maxLines = 2
             itemRecentsDateTime.setTextColor(summaryTextColor)
         }
     }
